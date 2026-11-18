@@ -1,0 +1,221 @@
+=== letters: character recognition, architecture sweep ===
+    inputs 16, classes 26, train 14000, validate 2000, test 4000
+    batch 32, max epochs 300, patience 30, Adam lr  3.0E-03 x decay^epoch, decay 0.990
+  [  1/180]  16-256-26                        seed 4,  11034 weights:  test  96.20 %,  val  97.15 %,  best epoch  31,    6.4 s
+  [  2/180]  16-256-26                        seed 8,  11034 weights:  test  96.30 %,  val  97.20 %,  best epoch  55,    9.5 s
+  [  3/180]  16-256-26                        seed 1,  11034 weights:  test  95.95 %,  val  96.70 %,  best epoch  54,   11.2 s
+  [  4/180]  16-512-26                        seed 10,  22042 weights:  test  95.97 %,  val  97.00 %,  best epoch  34,   12.3 s
+  [  5/180]  16-128-128-26                    seed 8,  22042 weights:  test  96.08 %,  val  97.15 %,  best epoch  34,   12.4 s
+  [  6/180]  16-256-26                        seed 7,  11034 weights:  test  96.60 %,  val  97.15 %,  best epoch  63,   13.0 s
+  [  7/180]  16-256-26                        seed 3,  11034 weights:  test  96.42 %,  val  97.00 %,  best epoch  79,   13.0 s
+  [  8/180]  16-128-128-26                    seed 9,  22042 weights:  test  96.25 %,  val  96.45 %,  best epoch  37,   13.9 s
+  [  9/180]  16-128-128-26                    seed 6,  22042 weights:  test  95.85 %,  val  96.65 %,  best epoch  41,   14.2 s
+  [ 10/180]  16-128-128-26                    seed 2,  22042 weights:  test  96.45 %,  val  96.75 %,  best epoch  34,   15.1 s
+  [ 11/180]  16-128-128-26                    seed 1,  22042 weights:  test  95.85 %,  val  96.80 %,  best epoch  45,   15.1 s
+  [ 12/180]  16-512-26                        seed 5,  22042 weights:  test  96.40 %,  val  97.25 %,  best epoch  45,   15.2 s
+  [ 13/180]  16-256-26                        seed 5,  11034 weights:  test  95.97 %,  val  96.95 %,  best epoch  72,   15.3 s
+  [ 14/180]  16-128-128-26                    seed 4,  22042 weights:  test  96.05 %,  val  96.85 %,  best epoch  49,   15.8 s
+  [ 15/180]  16-512-26                        seed 1,  22042 weights:  test  96.12 %,  val  97.20 %,  best epoch  50,   15.9 s
+  [ 16/180]  16-256-26                        seed 2,  11034 weights:  test  95.85 %,  val  97.30 %,  best epoch  79,   16.4 s
+  [ 17/180]  16-512-26                        seed 9,  22042 weights:  test  96.28 %,  val  97.10 %,  best epoch  46,   16.4 s
+  [ 18/180]  16-128-128-26                    seed 5,  22042 weights:  test  95.88 %,  val  96.65 %,  best epoch  56,   18.7 s
+  [ 19/180]  16-512-26                        seed 2,  22042 weights:  test  96.75 %,  val  97.50 %,  best epoch  56,   18.8 s
+  [ 20/180]  16-64-64-26                      seed 1,  6938 weights:  test  94.40 %,  val  94.95 %,  best epoch  20,    4.0 s
+  [ 21/180]  16-192-26                        seed 3,  8282 weights:  test  96.22 %,  val  96.80 %,  best epoch  60,    6.8 s
+  [ 22/180]  16-192-26                        seed 2,  8282 weights:  test  96.38 %,  val  96.85 %,  best epoch  66,    7.2 s
+  [ 23/180]  16-64-64-26                      seed 5,  6938 weights:  test  94.92 %,  val  95.50 %,  best epoch  21,    3.4 s
+  [ 24/180]  16-256-26                        seed 9,  11034 weights:  test  96.30 %,  val  97.40 %,  best epoch  91,   13.5 s
+  [ 25/180]  16-128-128-26                    seed 7,  22042 weights:  test  95.88 %,  val  96.75 %,  best epoch  51,   19.9 s
+  [ 26/180]  16-64-64-26                      seed 2,  6938 weights:  test  94.28 %,  val  96.05 %,  best epoch  33,    4.2 s
+  [ 27/180]  16-192-26                        seed 9,  8282 weights:  test  95.95 %,  val  96.40 %,  best epoch  38,    5.3 s
+  [ 28/180]  16-192-26                        seed 5,  8282 weights:  test  96.53 %,  val  97.15 %,  best epoch  70,    7.6 s
+  [ 29/180]  16-192-26                        seed 1,  8282 weights:  test  95.97 %,  val  97.35 %,  best epoch  66,    9.5 s
+  [ 30/180]  16-192-26                        seed 4,  8282 weights:  test  96.30 %,  val  96.85 %,  best epoch  57,    7.9 s
+  [ 31/180]  16-64-64-26                      seed 3,  6938 weights:  test  94.60 %,  val  95.90 %,  best epoch  40,    5.2 s
+  [ 32/180]  16-192-26                        seed 7,  8282 weights:  test  95.83 %,  val  96.65 %,  best epoch  56,    7.5 s
+  [ 33/180]  16-192-26                        seed 8,  8282 weights:  test  96.30 %,  val  96.70 %,  best epoch  66,    7.3 s
+  [ 34/180]  16-256-26                        seed 10,  11034 weights:  test  96.33 %,  val  97.05 %,  best epoch  87,   13.3 s
+  [ 35/180]  16-192-26                        seed 10,  8282 weights:  test  95.92 %,  val  96.60 %,  best epoch  62,    7.8 s
+  [ 36/180]  16-64-64-26                      seed 4,  6938 weights:  test  95.17 %,  val  96.00 %,  best epoch  55,    6.7 s
+  [ 37/180]  16-64-64-26                      seed 7,  6938 weights:  test  94.60 %,  val  96.05 %,  best epoch  35,    4.3 s
+  [ 38/180]  16-128-128-26                    seed 10,  22042 weights:  test  95.78 %,  val  96.15 %,  best epoch  75,   23.5 s
+  [ 39/180]  16-128-26                        seed 1,  5530 weights:  test  95.40 %,  val  96.70 %,  best epoch  54,    4.0 s
+  [ 40/180]  16-128-26                        seed 3,  5530 weights:  test  95.20 %,  val  96.00 %,  best epoch  33,    4.1 s
+  [ 41/180]  16-128-26                        seed 2,  5530 weights:  test  96.15 %,  val  96.40 %,  best epoch  50,    4.2 s
+  [ 42/180]  16-128-26                        seed 4,  5530 weights:  test  95.33 %,  val  96.25 %,  best epoch  47,    4.0 s
+  [ 43/180]  16-128-26                        seed 8,  5530 weights:  test  95.42 %,  val  95.85 %,  best epoch  37,    4.0 s
+  [ 44/180]  16-64-64-26                      seed 9,  6938 weights:  test  94.40 %,  val  95.60 %,  best epoch  51,    5.7 s
+  [ 45/180]  16-96-26                         seed 1,  4154 weights:  test  94.20 %,  val  95.50 %,  best epoch  35,    2.7 s
+  [ 46/180]  16-64-64-26                      seed 6,  6938 weights:  test  95.15 %,  val  95.60 %,  best epoch  49,    6.5 s
+  [ 47/180]  16-96-26                         seed 2,  4154 weights:  test  94.55 %,  val  95.20 %,  best epoch  36,    2.5 s
+  [ 48/180]  16-128-26                        seed 7,  5530 weights:  test  95.22 %,  val  96.15 %,  best epoch  50,    4.9 s
+  [ 49/180]  16-128-26                        seed 6,  5530 weights:  test  95.45 %,  val  96.05 %,  best epoch  68,    5.1 s
+  [ 50/180]  16-64-64-26                      seed 8,  6938 weights:  test  94.85 %,  val  96.00 %,  best epoch  54,    6.5 s
+  [ 51/180]  16-256-26                        seed 6,  11034 weights:  test  96.92 %,  val  97.30 %,  best epoch 143,   26.0 s
+  [ 52/180]  16-128-26                        seed 5,  5530 weights:  test  95.97 %,  val  96.20 %,  best epoch  82,    5.8 s
+  [ 53/180]  16-96-26                         seed 3,  4154 weights:  test  94.95 %,  val  95.95 %,  best epoch  53,    3.3 s
+  [ 54/180]  16-96-26                         seed 5,  4154 weights:  test  94.85 %,  val  95.80 %,  best epoch  60,    3.4 s
+  [ 55/180]  16-512-26                        seed 8,  22042 weights:  test  96.38 %,  val  97.10 %,  best epoch  65,   26.8 s
+  [ 56/180]  16-128-26                        seed 10,  5530 weights:  test  95.38 %,  val  95.80 %,  best epoch  56,    5.3 s
+  [ 57/180]  16-64-26                         seed 2,  2778 weights:  test  93.33 %,  val  94.10 %,  best epoch  46,    2.1 s
+  [ 58/180]  16-96-26                         seed 9,  4154 weights:  test  94.35 %,  val  95.70 %,  best epoch  56,    3.2 s
+  [ 59/180]  16-96-26                         seed 7,  4154 weights:  test  94.72 %,  val  95.55 %,  best epoch  65,    3.7 s
+  [ 60/180]  16-96-26                         seed 4,  4154 weights:  test  94.42 %,  val  95.70 %,  best epoch  62,    4.5 s
+  [ 61/180]  16-64-64-26                      seed 10,  6938 weights:  test  94.65 %,  val  96.05 %,  best epoch  88,    8.1 s
+  [ 62/180]  16-64-26                         seed 4,  2778 weights:  test  93.65 %,  val  94.80 %,  best epoch  45,    2.4 s
+  [ 63/180]  16-64-26                         seed 1,  2778 weights:  test  93.60 %,  val  94.70 %,  best epoch  68,    2.8 s
+  [ 64/180]  16-64-26                         seed 3,  2778 weights:  test  93.97 %,  val  94.80 %,  best epoch  67,    2.6 s
+  [ 65/180]  16-128-128-26                    seed 3,  22042 weights:  test  96.40 %,  val  97.00 %,  best epoch  88,   27.7 s
+  [ 66/180]  16-96-26                         seed 6,  4154 weights:  test  94.55 %,  val  95.10 %,  best epoch  62,    4.3 s
+  [ 67/180]  16-64-26                         seed 6,  2778 weights:  test  94.03 %,  val  94.25 %,  best epoch  46,    2.3 s
+  [ 68/180]  16-96-26                         seed 8,  4154 weights:  test  94.40 %,  val  96.00 %,  best epoch  60,    4.1 s
+  [ 69/180]  16-96-26                         seed 10,  4154 weights:  test  95.25 %,  val  95.70 %,  best epoch  71,    4.1 s
+  [ 70/180]  16-64-26                         seed 8,  2778 weights:  test  93.03 %,  val  94.40 %,  best epoch  48,    2.6 s
+  [ 71/180]  16-128-26                        seed 9,  5530 weights:  test  95.80 %,  val  96.05 %,  best epoch  86,    7.4 s
+  [ 72/180]  16-64-26                         seed 7,  2778 weights:  test  93.28 %,  val  94.45 %,  best epoch  59,    3.1 s
+  [ 73/180]  16-512-26                        seed 6,  22042 weights:  test  96.28 %,  val  97.25 %,  best epoch  73,   28.8 s
+  [ 74/180]  16-64-26                         seed 5,  2778 weights:  test  93.67 %,  val  94.80 %,  best epoch  98,    4.0 s
+  [ 75/180]  16-32-32-26                      seed 1,  2458 weights:  test  91.12 %,  val  92.90 %,  best epoch  44,    3.1 s
+  [ 76/180]  16-48-26                         seed 4,  2090 weights:  test  91.50 %,  val  93.15 %,  best epoch  62,    2.0 s
+  [ 77/180]  16-48-26                         seed 3,  2090 weights:  test  92.00 %,  val  93.70 %,  best epoch  61,    2.1 s
+  [ 78/180]  16-64-26                         seed 10,  2778 weights:  test  93.62 %,  val  93.90 %,  best epoch  93,    3.5 s
+  [ 79/180]  16-64-26                         seed 9,  2778 weights:  test  93.03 %,  val  94.05 %,  best epoch  78,    3.9 s
+  [ 80/180]  16-48-26                         seed 7,  2090 weights:  test  92.03 %,  val  92.95 %,  best epoch  60,    1.8 s
+  [ 81/180]  16-48-26                         seed 1,  2090 weights:  test  92.40 %,  val  93.55 %,  best epoch  74,    2.3 s
+  [ 82/180]  16-32-32-26                      seed 5,  2458 weights:  test  91.92 %,  val  93.35 %,  best epoch  42,    3.0 s
+  [ 83/180]  16-32-32-26                      seed 7,  2458 weights:  test  92.03 %,  val  93.35 %,  best epoch  47,    2.6 s
+  [ 84/180]  16-48-26                         seed 8,  2090 weights:  test  92.58 %,  val  93.60 %,  best epoch  63,    1.8 s
+  [ 85/180]  16-48-26                         seed 10,  2090 weights:  test  91.08 %,  val  92.80 %,  best epoch  31,    1.4 s
+  [ 86/180]  16-32-32-26                      seed 3,  2458 weights:  test  92.05 %,  val  93.30 %,  best epoch  66,    3.4 s
+  [ 87/180]  16-48-26                         seed 5,  2090 weights:  test  92.62 %,  val  93.60 %,  best epoch  59,    2.3 s
+  [ 88/180]  16-32-32-26                      seed 6,  2458 weights:  test  92.65 %,  val  94.15 %,  best epoch  66,    3.1 s
+  [ 89/180]  16-512-26                        seed 4,  22042 weights:  test  96.58 %,  val  97.60 %,  best epoch  78,   30.4 s
+  [ 90/180]  16-32-32-26                      seed 2,  2458 weights:  test  91.65 %,  val  92.80 %,  best epoch  75,    4.1 s
+  [ 91/180]  16-32-26                         seed 1,  1402 weights:  test  88.38 %,  val  90.45 %,  best epoch  55,    1.8 s
+  [ 92/180]  16-32-32-26                      seed 10,  2458 weights:  test  91.90 %,  val  93.10 %,  best epoch  60,    3.2 s
+  [ 93/180]  16-32-32-26                      seed 8,  2458 weights:  test  92.30 %,  val  93.25 %,  best epoch  64,    3.3 s
+  [ 94/180]  16-48-26                         seed 2,  2090 weights:  test  91.55 %,  val  93.90 %,  best epoch 119,    3.3 s
+  [ 95/180]  16-192-26                        seed 6,  8282 weights:  test  96.30 %,  val  96.45 %,  best epoch 119,   17.1 s
+  [ 96/180]  16-32-32-26                      seed 4,  2458 weights:  test  92.33 %,  val  93.20 %,  best epoch  70,    4.2 s
+  [ 97/180]  16-32-26                         seed 7,  1402 weights:  test  88.90 %,  val  90.25 %,  best epoch  31,    1.4 s
+  [ 98/180]  16-48-26                         seed 9,  2090 weights:  test  92.10 %,  val  93.30 %,  best epoch  92,    3.1 s
+  [ 99/180]  16-48-26                         seed 6,  2090 weights:  test  92.38 %,  val  93.40 %,  best epoch  97,    3.6 s
+  [100/180]  16-24-26                         seed 5,  1058 weights:  test  87.03 %,  val  88.60 %,  best epoch  58,    1.5 s
+  [101/180]  16-24-26                         seed 3,  1058 weights:  test  87.70 %,  val  88.40 %,  best epoch  71,    1.6 s
+  [102/180]  16-24-26                         seed 6,  1058 weights:  test  86.47 %,  val  88.55 %,  best epoch  74,    1.6 s
+  [103/180]  16-32-26                         seed 5,  1402 weights:  test  88.95 %,  val  90.10 %,  best epoch  62,    2.2 s
+  [104/180]  16-24-26                         seed 2,  1058 weights:  test  87.03 %,  val  88.80 %,  best epoch 113,    2.0 s
+  [105/180]  16-32-26                         seed 3,  1402 weights:  test  89.83 %,  val  91.55 %,  best epoch  84,    2.8 s
+  [106/180]  16-32-26                         seed 8,  1402 weights:  test  89.35 %,  val  90.70 %,  best epoch  70,    2.3 s
+  [107/180]  16-24-26                         seed 1,  1058 weights:  test  87.17 %,  val  88.40 %,  best epoch 124,    2.2 s
+  [108/180]  16-24-26                         seed 4,  1058 weights:  test  86.75 %,  val  89.55 %,  best epoch 107,    2.4 s
+  [109/180]  16-24-26                         seed 9,  1058 weights:  test  86.50 %,  val  88.25 %,  best epoch  92,    1.9 s
+  [110/180]  16-32-26                         seed 4,  1402 weights:  test  89.75 %,  val  91.85 %,  best epoch  82,    2.8 s
+  [111/180]  16-32-32-26                      seed 9,  2458 weights:  test  92.08 %,  val  93.20 %,  best epoch 115,    5.2 s
+  [112/180]  16-24-26                         seed 7,  1058 weights:  test  87.25 %,  val  88.70 %,  best epoch 108,    2.4 s
+  [113/180]  16-16-16-26                      seed 9,  986 weights:  test  84.35 %,  val  86.25 %,  best epoch  36,    1.1 s
+  [114/180]  16-16-16-26                      seed 3,  986 weights:  test  85.75 %,  val  87.35 %,  best epoch  72,    1.8 s
+  [115/180]  16-16-16-26                      seed 4,  986 weights:  test  85.53 %,  val  88.00 %,  best epoch  92,    1.9 s
+  [116/180]  16-16-16-26                      seed 2,  986 weights:  test  85.50 %,  val  87.30 %,  best epoch  96,    2.3 s
+  [117/180]  16-16-26                         seed 3,  714 weights:  test  82.35 %,  val  85.25 %,  best epoch  68,    1.1 s
+  [118/180]  16-24-26                         seed 10,  1058 weights:  test  87.55 %,  val  88.65 %,  best epoch 126,    2.5 s
+  [119/180]  16-16-16-26                      seed 8,  986 weights:  test  86.62 %,  val  87.55 %,  best epoch  69,    1.6 s
+  [120/180]  16-24-26                         seed 8,  1058 weights:  test  87.28 %,  val  88.60 %,  best epoch 128,    2.7 s
+  [121/180]  16-32-26                         seed 2,  1402 weights:  test  89.25 %,  val  90.70 %,  best epoch 145,    4.1 s
+  [122/180]  16-16-16-26                      seed 5,  986 weights:  test  86.75 %,  val  88.05 %,  best epoch  97,    2.1 s
+  [123/180]  16-32-26                         seed 6,  1402 weights:  test  90.00 %,  val  90.90 %,  best epoch 133,    3.8 s
+  [124/180]  16-16-26                         seed 7,  714 weights:  test  81.47 %,  val  82.85 %,  best epoch  77,    1.2 s
+  [125/180]  16-16-26                         seed 4,  714 weights:  test  83.60 %,  val  84.05 %,  best epoch 108,    1.5 s
+  [126/180]  16-16-26                         seed 2,  714 weights:  test  83.67 %,  val  84.70 %,  best epoch 121,    1.7 s
+  [127/180]  16-32-26                         seed 9,  1402 weights:  test  89.40 %,  val  91.15 %,  best epoch 112,    3.9 s
+  [128/180]  16-16-26                         seed 5,  714 weights:  test  83.03 %,  val  84.15 %,  best epoch 116,    1.7 s
+  [129/180]  16-16-26                         seed 8,  714 weights:  test  82.92 %,  val  85.10 %,  best epoch  93,    1.5 s
+  [130/180]  16-26                            seed 1,  442 weights:  test  76.60 %,  val  78.30 %,  best epoch  72,    0.5 s
+  [131/180]  16-32-26                         seed 10,  1402 weights:  test  89.42 %,  val  91.00 %,  best epoch 141,    4.1 s
+  [132/180]  16-16-16-26                      seed 1,  986 weights:  test  86.47 %,  val  87.85 %,  best epoch 169,    3.2 s
+  [133/180]  16-12-26                         seed 5,  542 weights:  test  78.45 %,  val  80.30 %,  best epoch  72,    1.0 s
+  [134/180]  16-16-26                         seed 6,  714 weights:  test  82.95 %,  val  85.00 %,  best epoch 119,    1.7 s
+  [135/180]  16-12-26                         seed 3,  542 weights:  test  78.53 %,  val  80.75 %,  best epoch  94,    1.3 s
+  [136/180]  16-26                            seed 4,  442 weights:  test  76.80 %,  val  78.35 %,  best epoch  90,    0.5 s
+  [137/180]  16-26                            seed 2,  442 weights:  test  76.95 %,  val  78.30 %,  best epoch  86,    0.6 s
+  [138/180]  16-26                            seed 3,  442 weights:  test  76.83 %,  val  78.30 %,  best epoch 118,    0.6 s
+  [139/180]  16-26                            seed 7,  442 weights:  test  76.60 %,  val  78.05 %,  best epoch  45,    0.4 s
+  [140/180]  16-16-26                         seed 10,  714 weights:  test  82.40 %,  val  84.85 %,  best epoch 108,    1.7 s
+  [141/180]  16-12-26                         seed 8,  542 weights:  test  78.20 %,  val  79.70 %,  best epoch  76,    1.1 s
+  [142/180]  16-12-26                         seed 2,  542 weights:  test  79.12 %,  val  81.55 %,  best epoch 131,    1.6 s
+  [143/180]  16-12-26                         seed 10,  542 weights:  test  79.65 %,  val  81.90 %,  best epoch  81,    1.1 s
+  [144/180]  16-16-16-26                      seed 6,  986 weights:  test  86.92 %,  val  89.00 %,  best epoch 141,    3.0 s
+  [145/180]  16-512-26                        seed 7,  22042 weights:  test  96.42 %,  val  97.25 %,  best epoch 110,   34.6 s
+  [146/180]  16-26                            seed 6,  442 weights:  test  76.88 %,  val  78.40 %,  best epoch 137,    0.7 s
+  [147/180]  16-26                            seed 8,  442 weights:  test  77.00 %,  val  78.45 %,  best epoch 110,    0.6 s
+  [148/180]  16-12-26                         seed 9,  542 weights:  test  79.72 %,  val  81.05 %,  best epoch 102,    1.2 s
+  [149/180]  16-26                            seed 9,  442 weights:  test  76.88 %,  val  78.40 %,  best epoch 111,    0.6 s
+  [150/180]  16-26                            seed 5,  442 weights:  test  76.80 %,  val  78.40 %,  best epoch 121,    0.9 s
+  [151/180]  16-16-26                         seed 1,  714 weights:  test  82.97 %,  val  86.00 %,  best epoch 218,    2.7 s
+  [152/180]  16-16-26                         seed 9,  714 weights:  test  82.95 %,  val  86.25 %,  best epoch 140,    1.9 s
+  [153/180]  16-12-26                         seed 1,  542 weights:  test  80.12 %,  val  81.85 %,  best epoch 168,    1.9 s
+  [154/180]  16-26                            seed 10,  442 weights:  test  76.75 %,  val  78.45 %,  best epoch 107,    0.8 s
+  [155/180]  16-16-16-26                      seed 10,  986 weights:  test  87.20 %,  val  88.20 %,  best epoch 160,    3.0 s
+  [156/180]  16-12-26                         seed 4,  542 weights:  test  80.20 %,  val  82.15 %,  best epoch 152,    1.7 s
+  [157/180]  16-4-26                          seed 9,  198 weights:  test  55.02 %,  val  56.25 %,  best epoch  27,    0.3 s
+  [158/180]  16-8-26                          seed 3,  370 weights:  test  71.50 %,  val  74.00 %,  best epoch  83,    0.8 s
+  [159/180]  16-8-26                          seed 2,  370 weights:  test  73.67 %,  val  75.45 %,  best epoch  86,    0.8 s
+  [160/180]  16-8-26                          seed 6,  370 weights:  test  72.92 %,  val  75.25 %,  best epoch  71,    0.7 s
+  [161/180]  16-4-26                          seed 4,  198 weights:  test  57.80 %,  val  58.75 %,  best epoch  82,    0.5 s
+  [162/180]  16-16-16-26                      seed 7,  986 weights:  test  86.65 %,  val  88.55 %,  best epoch 160,    3.6 s
+  [163/180]  16-8-26                          seed 5,  370 weights:  test  72.95 %,  val  74.20 %,  best epoch  87,    0.9 s
+  [164/180]  16-4-26                          seed 3,  198 weights:  test  59.05 %,  val  59.05 %,  best epoch 122,    0.6 s
+  [165/180]  16-4-26                          seed 2,  198 weights:  test  57.55 %,  val  59.65 %,  best epoch  94,    0.7 s
+  [166/180]  16-8-26                          seed 1,  370 weights:  test  73.40 %,  val  74.50 %,  best epoch 141,    1.1 s
+  [167/180]  16-4-26                          seed 10,  198 weights:  test  58.10 %,  val  59.30 %,  best epoch 116,    0.6 s
+  [168/180]  16-4-26                          seed 5,  198 weights:  test  57.02 %,  val  56.95 %,  best epoch 127,    0.7 s
+  [169/180]  16-8-26                          seed 8,  370 weights:  test  74.17 %,  val  76.20 %,  best epoch 104,    0.8 s
+  [170/180]  16-4-26                          seed 1,  198 weights:  test  57.85 %,  val  59.05 %,  best epoch 128,    0.8 s
+  [171/180]  16-8-26                          seed 9,  370 weights:  test  73.55 %,  val  75.20 %,  best epoch  91,    0.9 s
+  [172/180]  16-12-26                         seed 6,  542 weights:  test  79.28 %,  val  81.40 %,  best epoch 188,    2.1 s
+  [173/180]  16-4-26                          seed 7,  198 weights:  test  59.33 %,  val  59.40 %,  best epoch 156,    0.8 s
+  [174/180]  16-4-26                          seed 8,  198 weights:  test  59.05 %,  val  59.85 %,  best epoch 159,    0.7 s
+  [175/180]  16-8-26                          seed 10,  370 weights:  test  75.45 %,  val  77.20 %,  best epoch 136,    1.1 s
+  [176/180]  16-12-26                         seed 7,  542 weights:  test  79.88 %,  val  82.60 %,  best epoch 268,    2.3 s
+  [177/180]  16-8-26                          seed 4,  370 weights:  test  73.55 %,  val  75.15 %,  best epoch 211,    1.4 s
+  [178/180]  16-4-26                          seed 6,  198 weights:  test  58.40 %,  val  59.80 %,  best epoch 219,    1.0 s
+  [179/180]  16-8-26                          seed 7,  370 weights:  test  74.10 %,  val  75.55 %,  best epoch 216,    1.4 s
+  [180/180]  16-512-26                        seed 3,  22042 weights:  test  96.60 %,  val  97.25 %,  best epoch  97,   37.1 s
+
+=== summary over 10 random starts (sweep wall time    37.1 s) ===
+   network           weights    test acc (%)      val (%)  train (%)  best epoch
+   16-26                 442     76.81 +- 0.13      78.34     77.88       99.7
+   16-4-26               198     57.92 +- 1.25      58.80     59.93      123.0
+   16-8-26               370     73.53 +- 1.02      75.27     75.75      122.6
+   16-12-26              542     79.32 +- 0.72      81.33     81.70      133.2
+   16-16-26              714     82.83 +- 0.64      84.82     85.30      116.8
+   16-24-26             1058     87.07 +- 0.41      88.65     90.18      100.1
+   16-32-26             1402     89.32 +- 0.49      90.86     92.99       91.5
+   16-48-26             2090     92.02 +- 0.51      93.39     96.36       71.8
+   16-64-26             2778     93.52 +- 0.35      94.42     98.12       64.8
+   16-96-26             4154     94.62 +- 0.32      95.62     99.39       56.0
+   16-128-26            5530     95.53 +- 0.33      96.14     99.76       56.3
+   16-192-26            8282     96.17 +- 0.23      96.78     99.94       66.0
+   16-256-26           11034     96.28 +- 0.32      97.12     99.91       75.4
+   16-512-26           22042     96.38 +- 0.23      97.25     99.83       65.4
+   16-16-16-26           986     86.17 +- 0.87      87.81     89.28      109.2
+   16-32-32-26          2458     92.00 +- 0.41      93.26     97.38       64.9
+   16-64-64-26          6938     94.70 +- 0.31      95.77     99.61       44.6
+   16-128-128-26       22042     96.05 +- 0.24      96.72     99.97       51.0
+
+best mean validation accuracy in the sweep:  97.25 %
+most economical network (fewest weights within 1 point of it): 16-192-26 with 8282 weights, test accuracy  96.17 +-  0.23 %
+smallest network with mean test accuracy >=  90. %: 16-48-26 (2090 weights)
+smallest network with mean test accuracy >=  95. %: 16-128-26 (5530 weights)
+
+most frequent mistakes of 16-192-26 (true -> predicted, test set, all starts):
+    J -> I   49
+    I -> J   44
+    P -> F   43
+    H -> K   34
+    K -> H   28
+    F -> P   27
+    N -> R   23
+    H -> R   22
+
+wrote results/letters_runs.dat, _summary.dat, _confusion.dat

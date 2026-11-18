@@ -1,0 +1,237 @@
+% PHYS 250 HW3 -- "Vibe-coding your way into the Skynet IPO"
+% Figures are drawn by pgfplots straight from the results/*.dat files written by
+% xor_minimal.f90 and charnet.f90, so re-running the codes and re-compiling
+% (pdflatex writeup.tex) updates every plot.
+\documentclass[10pt]{article}
+\usepackage[letterpaper, margin=0.62in, top=0.5in, bottom=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=3pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries #1}\par\vspace{2pt}}
+
+% categorical palette (fixed order) + one sequential blue ramp
+\definecolor{c1}{HTML}{2A78D6}  % blue
+\definecolor{c2}{HTML}{EB6834}  % orange
+\definecolor{c3}{HTML}{1BAF7A}  % aqua
+\definecolor{c4}{HTML}{EDA100}  % yellow
+\definecolor{c5}{HTML}{E87BA4}  % magenta
+\definecolor{c6}{HTML}{008300}  % green
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+
+\pgfplotsset{
+  every axis/.append style={
+    font=\footnotesize, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    axis line style={muted}, tick style={muted}, major grid style={draw=black!9},
+    title style={font=\footnotesize\bfseries, yshift=-3pt}},
+  blues/.style={colormap={blues}{rgb255=(246,249,254) rgb255=(183,211,246)
+                rgb255=(85,152,231) rgb255=(37,106,191) rgb255=(13,54,107)}},
+  curve/.style={line width=1pt, no marks},
+}
+\tikzset{callout/.style={pin edge={ink, thin}, font=\scriptsize, text=ink, align=center}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries PHYS 250, Homework 3: Vibe-coding your way into the Skynet IPO}\\[2pt]
+{\small Code (\texttt{xor\_minimal.f90}, \texttt{charnet.f90}) and text written with Claude (Anthropic), as this part of the assignment allows.}
+\end{center}
+
+\heading{1\quad The most economical network for XOR}
+
+\textbf{Setup.} Every candidate sees the perceptron's three inputs $(x_1,x_2,1)$ and is trained exactly like it:
+sigmoid neurons, batch gradient descent on $E=\tfrac12\sum(o-t)^2$ with \texttt{MATMUL}/\texttt{TRANSPOSE}, and starting weights uniform in $[-1,1]$.
+The constant input is the only bias unless stated otherwise.
+Each network was trained from 1000 random starts at each of $\alpha=0.1,\,0.3,\,1,\,3,\,10$.
+A start \emph{learns XOR} if all four outputs end within 0.1 of their targets within $10^5$ epochs.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Candidate networks for XOR (inputs-hidden-output), each at its best $\alpha$. ``Learns XOR'': fraction of 1000 random starts that succeed.}
+\label{tab:xor}
+\begin{tabular}{lccccl}
+\toprule
+network & neurons & weights & learns XOR & median epochs & remark\\
+\midrule
+perceptron 3-1 (our class code)   & 1 & 3  & 0\,\%                      & --   & stuck at $o\equiv0.5$, $E=0.5$\\
+3-1-1 (with output bias)          & 2 & 5  & 0\,\%                      & --   & $E\to1/3$: isolates one corner\\
+3-2-1, linear hidden neurons      & 3 & 9  & 0\,\%                      & --   & collapses to a perceptron\\
+\textbf{3-2-1}                    & \textbf{3} & \textbf{8} & \textbf{67.5\,\%} ($\alpha=3$) & 5332 & \textbf{smallest layered sigmoid net}\\
+3-2-1 + output bias               & 3 & 9  & 83.3\,\% ($\alpha=3$)      & 261  & \\
+3-3-1                             & 4 & 12 & 99.4\,\% ($\alpha=10$)     & 92   & \\
+3-4-1 (the iamtrask tutorial net) & 5 & 16 & 100\,\% ($\alpha=10$)      & 71   & \\
+3-1-1 + skip connections          & 2 & 7  & 100\,\% ($\alpha=10$)      & 109  & inputs also wired to the output\\
+one neuron with $f(z)=e^{-z^2}$   & 1 & 3  & 33.2\,\% ($\alpha=0.1$)    & 140  & non-monotonic transfer function\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.3cm, height=4.9cm, xmode=log, ymode=log, xmin=1, xmax=1e5, ymin=1e-8, ymax=2,
+  ytick={1e-8,1e-6,1e-4,1e-2,1},
+  xlabel={epoch}, ylabel={error $E$}, grid=major, title={(a) error vs.\ epoch, representative runs},
+  legend style={font=\scriptsize, draw=none, fill=none, row sep=-2.5pt, at={(0.01,0.01)}, anchor=south west},
+  legend cell align=left]
+\addplot[curve, c1] table[x=epoch, y=perc]  {results/xor_curves.dat}; \addlegendentry{perceptron}
+\addplot[curve, c2] table[x=epoch, y=h1]    {results/xor_curves.dat}; \addlegendentry{3-1-1}
+\addplot[curve, c3] table[x=epoch, y=h2]    {results/xor_curves.dat}; \addlegendentry{3-2-1}
+\addplot[curve, c4] table[x=epoch, y=h2b]   {results/xor_curves.dat}; \addlegendentry{3-2-1 + bias}
+\addplot[curve, c5] table[x=epoch, y=skip]  {results/xor_curves.dat}; \addlegendentry{3-1-1 + skip}
+\addplot[curve, c6] table[x=epoch, y=gauss] {results/xor_curves.dat}; \addlegendentry{Gaussian neuron}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[blues, width=4.9cm, axis equal image, xmin=-0.5, xmax=1.5, ymin=-0.5, ymax=1.5,
+  xlabel={$x_1$}, ylabel={$x_2$}, ylabel style={yshift=-6pt}, xtick={0,1}, ytick={0,1},
+  point meta min=0, point meta max=1, title={(b) output of 3-2-1}]
+\addplot[matrix plot*, mesh/ordering=y varies, point meta=explicit] table[x index=0, y index=1, meta index=2] {results/xor_map_4.dat};
+\addplot[only marks, mark=*, mark size=2.3pt, draw=ink, fill=white, line width=0.8pt] coordinates {(0,0) (1,1)};
+\addplot[only marks, mark=*, mark size=2.3pt, draw=white, fill=ink, line width=0.8pt] coordinates {(0,1) (1,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[blues, width=4.9cm, axis equal image, xmin=-0.5, xmax=1.5, ymin=-0.5, ymax=1.5,
+  xlabel={$x_1$}, xtick={0,1}, ytick={0,1}, yticklabels={},
+  point meta min=0, point meta max=1, title={(c) output of one $e^{-z^2}$ neuron},
+  colorbar, colorbar style={width=2.2mm, ytick={0,0.5,1}, yticklabel style={font=\scriptsize}}]
+\addplot[matrix plot*, mesh/ordering=y varies, point meta=explicit] table[x index=0, y index=1, meta index=2] {results/xor_map_9.dat};
+\addplot[only marks, mark=*, mark size=2.3pt, draw=ink, fill=white, line width=0.8pt] coordinates {(0,0) (1,1)};
+\addplot[only marks, mark=*, mark size=2.3pt, draw=white, fill=ink, line width=0.8pt] coordinates {(0,1) (1,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{(a) Error of one representative run per network at its best $\alpha$ ($E=0.5$ means output 0.5 for everything; the linear-hidden 3-2-1 lies on the perceptron curve).
+The 3-2-1 run sits on a plateau for ${\sim}800$ epochs before its two hidden neurons specialise.
+(b, c) Network output over the $(x_1,x_2)$ plane with the third input $=1$. Dark dots: cases with $t=1$; white dots: $t=0$.}
+\label{fig:xor}
+\end{figure}
+
+\textbf{Why one line is not enough.} The perceptron sees the inputs only through $s=w_1x_1+w_2x_2+w_3$, so it can only cut the plane with one straight line.
+No line separates $(0,1),(1,0)$ from $(0,0),(1,1)$: $w_3<0$, $w_1+w_3>0$ and $w_2+w_3>0$ give $w_1+w_2+w_3>-w_3>0$, contradicting $w_1+w_2+w_3<0$.
+Gradient descent therefore settles on the least-bad compromise $w=0$, $o\equiv0.5$, $E=0.5$, which is exactly what our class code printed.
+One hidden neuron does not help: the output is still a monotonic function of one weighted sum, so at best it isolates one corner ($o=0.004,\,0.67,\,0.67,\,0.67$, $E=1/3$).
+Two hidden neurons without a transfer function do not help either, because two linear layers multiply into one.
+
+\textbf{Two hidden sigmoid neurons are the minimum, and they are enough.}
+3-2-1, with three neurons and 8 weights, learns XOR from 68\,\% of starts.
+In a typical solution, hidden neuron 1 becomes an OR gate ($h_1=0.00,\,1.00,\,1.00,\,1.00$ for 001, 011, 101, 111) and neuron 2 a soft counter of how many inputs are on ($h_2=0.16,\,0.47,\,0.47,\,0.80$).
+The output neuron computes $\sigma(20.9\,h_1-32.6\,h_2)$: ``at least one input on, but not two''.
+Geometrically, each hidden neuron draws one line, and two lines are needed to fence off the band of Fig.~\ref{fig:xor}b.
+An output bias is not needed, but with one, training succeeds more often (83\,\%) and 20 times faster.
+More hidden neurons make success almost certain (3-4-1: 100\,\%) for twice the weights.
+
+\textbf{What made the difference} is a nonlinearity \emph{between} the inputs and the output neuron: the hidden layer re-maps the four points into a space where XOR \emph{is} linearly separable.
+Two cheaper constructions do the same job.
+(i) \emph{Skip connections:} one hidden neuron learns NOR, and an output neuron that also sees $x_1,x_2,1$ directly computes NAND vetoed by NOR.
+That is 2 neurons and 7 weights, and it succeeds from every start.
+(ii) \emph{A non-monotonic transfer function:} one neuron with $f(z)=e^{-z^2}$, i.e.\ our perceptron with the sigmoid swapped out, learns $z=2.5(x_1+x_2-1)$, a bump on the band (Fig.~\ref{fig:xor}c).
+That is XOR with 3 weights, but only a third of the starts find it: 59\,\% stall at the perceptron's $o\equiv0.5$, and 8\,\% bump only one of the two 1-cases.
+So within the class's rules (layers of sigmoid neurons) the most economical network is \textbf{3-2-1}; a skip connection brings it down to 2 neurons, and a bump-shaped transfer function to 1.
+
+\newpage
+\heading{2\quad The most economical network for character recognition}
+
+\textbf{Data and method.} The assignment names MNIST but links the UCI \emph{Letter Recognition} set: 20\,000 capital letters from 20 fonts, randomly distorted and reduced to 16 integer features each.
+I did the linked set in full and repeated the study on MNIST ($28\times28$-pixel handwritten digits).
+\texttt{charnet.f90} builds fully connected layers as in class (\texttt{MATMUL}, \texttt{TRANSPOSE}), with tanh hidden neurons and one softmax output neuron per class with cross-entropy error, so the output delta is simply $o-t$.
+It trains on mini-batches of 32 (MNIST: 64) with Adam step sizes and keeps the weights that score best on a validation set; the test set is used only for the final number.
+Letters: samples 1--14\,000 train, 14\,001--16\,000 validate, and the last 4000 test, the split recommended with the data.
+MNIST: 50\,000 train, 10\,000 validate, and the official 10\,000 test.
+Each architecture is trained from 10 (MNIST: 5) random starts; I quote the mean $\pm$ standard deviation of the test accuracy.
+A network is \emph{most economical} if it has the fewest weights among those whose validation accuracy is within one point of the best network in the sweep.
+
+\begin{figure}[h]
+\centering
+\pgfplotsset{accaxis/.style={width=8.8cm, height=4.8cm, grid=major, clip=false,
+  xlabel={number of weights}, ylabel={test accuracy (\%)},
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9, text opacity=1, row sep=-2.5pt,
+                at={(0.98,0.03)}, anchor=south east},
+  legend cell align=left},
+  ebars/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={line width=0.6pt}},
+  one/.style={c1, line width=1pt, mark=*, mark size=1.4pt, ebars},
+  pool/.style={c2, line width=1pt, mark=*, mark size=1.4pt, ebars},
+  two/.style={c3, line width=1pt, mark=square*, mark size=1.5pt, ebars},
+  nohid/.style={only marks, mark=diamond*, mark size=2.8pt, draw=ink, fill=c4, line width=0.5pt},
+  wsel/.style={forget plot, only marks, mark=none, nodes near coords, point meta=explicit symbolic,
+               every node near coord/.style={font=\tiny, text=ink, anchor=south east, inner sep=1.2pt}}}
+\begin{tikzpicture}
+\begin{axis}[xmode=log, accaxis, ymin=55, ymax=100, title={(a) letters (UCI, 16 features, 26 classes)}]
+\addplot[one] table[x=nparam, y=test, y error=std_test, restrict expr to domain={\thisrow{depth}}{1:1}] {results/letters_summary.dat};
+\addlegendentry{one hidden layer}
+\addplot[two] table[x=nparam, y=test, y error=std_test, restrict expr to domain={\thisrow{depth}}{2:2}] {results/letters_summary.dat};
+\addlegendentry{two hidden layers}
+\addplot[nohid] table[x=nparam, y=test, restrict expr to domain={\thisrow{depth}}{0:0}] {results/letters_summary.dat};
+\addlegendentry{no hidden layer}
+\addplot[wsel] table[x=nparam, y=test, meta=h1, restrict expr to domain={(\thisrow{depth}==1)*((\thisrow{h1}==4)+(\thisrow{h1}==8)+(\thisrow{h1}==16)+(\thisrow{h1}==32)+(\thisrow{h1}==64)+(\thisrow{h1}==128)+(\thisrow{h1}==512))}{1:1}] {results/letters_summary.dat};
+\node[pin={[callout, pin distance=8mm]-90:\textbf{16-192-26}\\most economical}] at (axis cs:8282,96.17) {};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[xmode=log, accaxis, ymin=80, ymax=100, title={(b) MNIST (handwritten digits, 10 classes)}]
+\addplot[one] table[x=nparam, y=test, y error=std_test, restrict expr to domain={\thisrow{depth}}{1:1}] {results/mnist_summary.dat};
+\addlegendentry{1 hidden layer, $28^2$ pixels}
+\addplot[pool] table[x=nparam, y=test, y error=std_test, restrict expr to domain={\thisrow{depth}}{1:1}] {results/mnist14_summary.dat};
+\addlegendentry{1 hidden layer, $14^2$ pixels}
+\addplot[two] table[x=nparam, y=test, y error=std_test, restrict expr to domain={\thisrow{depth}}{2:2}] {results/mnist_summary.dat};
+\addlegendentry{2 hidden layers, $28^2$}
+\addplot[nohid] table[x=nparam, y=test, restrict expr to domain={\thisrow{depth}}{0:0}] {results/mnist_summary.dat};
+\addlegendentry{no hidden layer, $28^2$}
+\addplot[wsel] table[x=nparam, y=test, meta=h1, restrict expr to domain={(\thisrow{depth}==1)*((\thisrow{h1}==4)+(\thisrow{h1}==8)+(\thisrow{h1}==16)+(\thisrow{h1}==32)+(\thisrow{h1}==128)+(\thisrow{h1}==512))}{1:1}] {results/mnist14_summary.dat};
+\addplot[only marks, mark=o, mark size=3.2pt, ink, line width=0.7pt] coordinates {(13258,97.61)};
+\addlegendentry{most economical}
+\end{axis}
+\end{tikzpicture}
+\caption{Test accuracy against network size. Each point is one architecture: mean over random starts, bars = standard deviation.
+Small numbers give the hidden-layer width (in (b) for the $14\times14$ curve; the $28\times28$ curve uses the same widths). The circle in (b) marks 196-64-10.}
+\label{fig:char}
+\end{figure}
+
+\textbf{Letters (Fig.~\ref{fig:char}a).}
+With no hidden layer (16-26, softmax regression) the network gets 76.8\,\%, close to the ``little over 80\,\%'' the dataset's authors reached with adaptive classifier systems (Frey \& Slate 1991).
+A hidden layer narrower than about 12 neurons is \emph{worse} than none (16-4-26: 57.9\,\%): four neurons are too narrow a bottleneck for 26 letters.
+Accuracy then climbs with width and saturates near 96.3\,\% (16-256-26: 96.3\,\%, 16-512-26: 96.4\,\%).
+There the training accuracy is 99.9\,\%, so the remaining errors are not a capacity problem.
+Two hidden layers lose to one at equal cost (16-64-64-26: 6938 weights, 94.7\,\%; 16-128-26: 5530 weights, 95.5\,\%).
+The most economical network is \textbf{16-192-26}: 16 inputs, 192 tanh neurons and 26 softmax outputs, 8282 weights in all.
+It reaches \textbf{96.2\,$\pm$\,0.2\,\% test accuracy} after about 66 epochs (${\sim}8$\,s of training).
+If 95\,\% or 90\,\% is enough, 16-128-26 (5530 weights) or 16-48-26 (2090 weights) will do.
+Its mistakes are mostly letters that differ by one stroke: over 10 starts $\times$ 4000 test letters, I$\leftrightarrow$J is confused 93 times, P$\leftrightarrow$F 70 and H$\leftrightarrow$K 62.
+H is the hardest letter (89.9\,\% correct), while M and W are the easiest (98.7\,\%).
+
+\textbf{MNIST (Fig.~\ref{fig:char}b).}
+With no hidden layer the network already gets 92.7\,\%.
+Accuracy grows with width and levels off near 98\,\% (784-512-10: 98.2\,\%).
+The curve has the shape of the hidden-node experiment in our slides but sits higher at every width (100 hidden neurons: 97.6\,\% here vs.\ ${\approx}96.6\,\%$ read off the slide).
+On the raw images the one-point rule picks 784-64-10 (50\,890 weights, 97.3\,$\pm$\,0.2\,\%), and a second hidden layer adds only ${\sim}0.1$ point at equal cost.
+Almost all of the weights sit on the input: each hidden neuron needs 785, one per pixel plus a bias, and many pixels are blank border.
+Averaging each image down to $14\times14$ pixels, a fixed layer with nothing to train, moves the whole curve four times to the left.
+It even raises the accuracy slightly, because the network memorizes less (training accuracy 99.0 vs.\ 99.9\,\% at 64 hidden neurons).
+The most economical digit recognizer is therefore \textbf{196-64-10}: a $14\times14$ image, 64 tanh neurons and 10 softmax outputs, 13\,258 weights in all, with \textbf{97.6\,$\pm$\,0.15\,\% test accuracy}.
+It is the network the one-point rule picks across both MNIST sweeps.
+The commonest errors are 4$\leftrightarrow$9, 5$\to$3 and 7$\to$2.
+
+\textbf{Conclusion.} In all three problems, one hidden layer of nonlinear neurons is what makes the difference, and its width is what you pay for:
+two neurons for XOR (two lines to fence off the 1-cases), about 200 for the letters and about 64 for the digits.
+Past that point, extra neurons mostly memorize, and a second hidden layer gained at most a few tenths of a point at equal cost.
+For MNIST, the cheapest saving is in the input rather than the hidden layer: a coarser image cuts the weights four-fold.
+
+\vspace{1pt}
+{\footnotesize\textbf{Reproduce} in \texttt{claude-parts/}; every number and plot comes from the files the codes write to \texttt{results/}, and \texttt{pdflatex writeup.tex} redraws the figures.\\
+\texttt{gfortran -O3 -march=native -fopenmp xor\_minimal.f90 -o xor\_minimal \&\& ./xor\_minimal} \hfill 10\,s\\
+\texttt{gfortran -O3 -march=native -fopenmp charnet.f90 -o charnet \&\& ./charnet letters data/letters/letter-recognition.data} \hfill 40\,s\\
+\texttt{./charnet mnist data/mnist \&\& ./charnet mnist14 data/mnist} \hfill 6\,+\,2\,min on a 28-thread desktop\par}
+
+\end{document}

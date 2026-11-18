@@ -1,0 +1,95 @@
+=== mnist: character recognition, architecture sweep ===
+    inputs 784, classes 10, train 50000, validate 10000, test 10000
+    batch 64, max epochs 100, patience 10, Adam lr  1.0E-03 x decay^epoch, decay 0.970
+  [  1/ 60]  784-64-64-10                     seed 1,  55050 weights:  test  97.32 %,  val  97.53 %,  best epoch   9,   33.2 s
+  [  2/ 60]  784-64-64-10                     seed 5,  55050 weights:  test  97.51 %,  val  97.49 %,  best epoch  13,   37.9 s
+  [  3/ 60]  784-64-10                        seed 1,  50890 weights:  test  97.35 %,  val  97.45 %,  best epoch  15,   38.2 s
+  [  4/ 60]  784-64-64-10                     seed 3,  55050 weights:  test  97.30 %,  val  97.75 %,  best epoch  12,   38.8 s
+  [  5/ 60]  784-64-10                        seed 3,  50890 weights:  test  97.12 %,  val  97.25 %,  best epoch  22,   52.5 s
+  [  6/ 60]  784-64-10                        seed 2,  50890 weights:  test  97.57 %,  val  97.58 %,  best epoch  24,   55.1 s
+  [  7/ 60]  784-64-64-10                     seed 4,  55050 weights:  test  97.32 %,  val  97.70 %,  best epoch  21,   55.3 s
+  [  8/ 60]  784-64-64-10                     seed 2,  55050 weights:  test  97.60 %,  val  97.62 %,  best epoch  27,   61.6 s
+  [  9/ 60]  784-32-32-10                     seed 1,  26506 weights:  test  96.56 %,  val  96.97 %,  best epoch  16,   23.3 s
+  [ 10/ 60]  784-128-10                       seed 1,  101770 weights:  test  97.70 %,  val  97.81 %,  best epoch  11,   63.3 s
+  [ 11/ 60]  784-32-32-10                     seed 2,  26506 weights:  test  96.34 %,  val  96.82 %,  best epoch  18,   25.4 s
+  [ 12/ 60]  784-100-10                       seed 2,  79510 weights:  test  97.77 %,  val  97.75 %,  best epoch  17,   66.9 s
+  [ 13/ 60]  784-100-10                       seed 4,  79510 weights:  test  97.57 %,  val  97.74 %,  best epoch  18,   67.2 s
+  [ 14/ 60]  784-100-10                       seed 1,  79510 weights:  test  97.65 %,  val  97.72 %,  best epoch  18,   67.8 s
+  [ 15/ 60]  784-32-32-10                     seed 3,  26506 weights:  test  96.18 %,  val  96.71 %,  best epoch  10,   17.9 s
+  [ 16/ 60]  784-100-10                       seed 3,  79510 weights:  test  97.49 %,  val  97.81 %,  best epoch  20,   71.6 s
+  [ 17/ 60]  784-32-32-10                     seed 4,  26506 weights:  test  96.50 %,  val  96.68 %,  best epoch  14,   21.3 s
+  [ 18/ 60]  784-32-32-10                     seed 5,  26506 weights:  test  96.56 %,  val  96.77 %,  best epoch  15,   24.1 s
+  [ 19/ 60]  784-32-10                        seed 1,  25450 weights:  test  96.51 %,  val  96.58 %,  best epoch  15,   22.5 s
+  [ 20/ 60]  784-16-10                        seed 3,  12730 weights:  test  94.84 %,  val  95.35 %,  best epoch  27,   15.9 s
+  [ 21/ 60]  784-16-10                        seed 5,  12730 weights:  test  94.78 %,  val  95.00 %,  best epoch  12,   10.2 s
+  [ 22/ 60]  784-64-10                        seed 4,  50890 weights:  test  97.19 %,  val  97.41 %,  best epoch  24,   53.6 s
+  [ 23/ 60]  784-16-10                        seed 2,  12730 weights:  test  94.92 %,  val  95.25 %,  best epoch  26,   19.2 s
+  [ 24/ 60]  784-16-10                        seed 1,  12730 weights:  test  95.12 %,  val  95.23 %,  best epoch  31,   21.5 s
+  [ 25/ 60]  784-32-10                        seed 2,  25450 weights:  test  96.09 %,  val  96.49 %,  best epoch  21,   27.6 s
+  [ 26/ 60]  784-16-10                        seed 4,  12730 weights:  test  94.52 %,  val  95.06 %,  best epoch  29,   18.3 s
+  [ 27/ 60]  784-32-10                        seed 4,  25450 weights:  test  96.33 %,  val  96.78 %,  best epoch  20,   26.2 s
+  [ 28/ 60]  784-10                           seed 1,  7850 weights:  test  92.75 %,  val  93.30 %,  best epoch  32,   12.8 s
+  [ 29/ 60]  784-32-10                        seed 3,  25450 weights:  test  96.35 %,  val  96.61 %,  best epoch  24,   29.0 s
+  [ 30/ 60]  784-10                           seed 3,  7850 weights:  test  92.68 %,  val  93.30 %,  best epoch  14,    7.6 s
+  [ 31/ 60]  784-10                           seed 4,  7850 weights:  test  92.56 %,  val  93.34 %,  best epoch  14,    7.2 s
+  [ 32/ 60]  784-8-10                         seed 1,  6370 weights:  test  92.03 %,  val  92.55 %,  best epoch  18,    7.8 s
+  [ 33/ 60]  784-10                           seed 2,  7850 weights:  test  92.61 %,  val  93.32 %,  best epoch  14,   10.9 s
+  [ 34/ 60]  784-64-10                        seed 5,  50890 weights:  test  97.27 %,  val  97.42 %,  best epoch  27,   58.8 s
+  [ 35/ 60]  784-32-10                        seed 5,  25450 weights:  test  96.64 %,  val  96.63 %,  best epoch  25,   30.4 s
+  [ 36/ 60]  784-8-10                         seed 4,  6370 weights:  test  91.74 %,  val  92.53 %,  best epoch  25,    8.3 s
+  [ 37/ 60]  784-4-10                         seed 2,  3190 weights:  test  85.42 %,  val  86.84 %,  best epoch  29,    7.4 s
+  [ 38/ 60]  784-128-10                       seed 5,  101770 weights:  test  97.86 %,  val  97.98 %,  best epoch  24,  101.6 s
+  [ 39/ 60]  784-4-10                         seed 4,  3190 weights:  test  86.09 %,  val  87.24 %,  best epoch  49,    8.3 s
+  [ 40/ 60]  784-10                           seed 5,  7850 weights:  test  92.72 %,  val  93.34 %,  best epoch  25,   16.0 s
+  [ 41/ 60]  784-8-10                         seed 3,  6370 weights:  test  92.32 %,  val  93.20 %,  best epoch  49,   13.7 s
+  [ 42/ 60]  784-8-10                         seed 5,  6370 weights:  test  92.11 %,  val  92.47 %,  best epoch  42,   13.2 s
+  [ 43/ 60]  784-8-10                         seed 2,  6370 weights:  test  92.62 %,  val  93.09 %,  best epoch  35,   15.5 s
+  [ 44/ 60]  784-128-10                       seed 4,  101770 weights:  test  97.67 %,  val  97.81 %,  best epoch  25,  104.7 s
+  [ 45/ 60]  784-100-10                       seed 5,  79510 weights:  test  97.64 %,  val  97.91 %,  best epoch  34,  104.8 s
+  [ 46/ 60]  784-4-10                         seed 5,  3190 weights:  test  85.90 %,  val  86.74 %,  best epoch  85,   11.3 s
+  [ 47/ 60]  784-4-10                         seed 1,  3190 weights:  test  86.08 %,  val  86.65 %,  best epoch  72,   14.3 s
+  [ 48/ 60]  784-4-10                         seed 3,  3190 weights:  test  86.10 %,  val  86.69 %,  best epoch  58,   14.3 s
+  [ 49/ 60]  784-128-10                       seed 2,  101770 weights:  test  97.86 %,  val  97.94 %,  best epoch  30,  116.1 s
+  [ 50/ 60]  784-128-10                       seed 3,  101770 weights:  test  97.77 %,  val  97.96 %,  best epoch  40,  126.2 s
+  [ 51/ 60]  784-256-10                       seed 1,  203530 weights:  test  98.18 %,  val  98.22 %,  best epoch  22,  158.6 s
+  [ 52/ 60]  784-256-10                       seed 2,  203530 weights:  test  98.17 %,  val  98.25 %,  best epoch  21,  162.9 s
+  [ 53/ 60]  784-256-10                       seed 3,  203530 weights:  test  98.04 %,  val  98.16 %,  best epoch  32,  193.1 s
+  [ 54/ 60]  784-512-10                       seed 3,  407050 weights:  test  98.20 %,  val  98.31 %,  best epoch  16,  209.9 s
+  [ 55/ 60]  784-256-10                       seed 5,  203530 weights:  test  98.09 %,  val  98.22 %,  best epoch  46,  231.0 s
+  [ 56/ 60]  784-256-10                       seed 4,  203530 weights:  test  98.14 %,  val  98.33 %,  best epoch  47,  236.9 s
+  [ 57/ 60]  784-512-10                       seed 2,  407050 weights:  test  98.25 %,  val  98.33 %,  best epoch  28,  283.4 s
+  [ 58/ 60]  784-512-10                       seed 1,  407050 weights:  test  98.23 %,  val  98.29 %,  best epoch  35,  316.2 s
+  [ 59/ 60]  784-512-10                       seed 4,  407050 weights:  test  98.26 %,  val  98.30 %,  best epoch  38,  332.5 s
+  [ 60/ 60]  784-512-10                       seed 5,  407050 weights:  test  98.19 %,  val  98.37 %,  best epoch  36,  342.9 s
+
+=== summary over 5 random starts (sweep wall time   342.9 s) ===
+   network           weights    test acc (%)      val (%)  train (%)  best epoch
+   784-10               7850     92.66 +- 0.08      93.32     93.20       19.8
+   784-4-10             3190     85.92 +- 0.29      86.83     86.64       58.6
+   784-8-10             6370     92.16 +- 0.33      92.77     93.61       33.8
+   784-16-10           12730     94.84 +- 0.22      95.18     96.69       25.0
+   784-32-10           25450     96.38 +- 0.21      96.62     98.81       21.0
+   784-64-10           50890     97.30 +- 0.17      97.42     99.89       22.4
+   784-100-10          79510     97.62 +- 0.10      97.79     99.97       21.4
+   784-128-10         101770     97.77 +- 0.09      97.90     99.95       26.0
+   784-256-10         203530     98.12 +- 0.06      98.24    100.00       33.6
+   784-512-10         407050     98.23 +- 0.03      98.32    100.00       30.6
+   784-32-32-10        26506     96.43 +- 0.17      96.79     98.96       14.6
+   784-64-64-10        55050     97.41 +- 0.14      97.62     99.80       16.4
+
+best mean validation accuracy in the sweep:  98.32 %
+most economical network (fewest weights within 1 point of it): 784-64-10 with 50890 weights, test accuracy  97.30 +-  0.17 %
+smallest network with mean test accuracy >=  90. %: 784-8-10 (6370 weights)
+smallest network with mean test accuracy >=  95. %: 784-32-10 (25450 weights)
+
+most frequent mistakes of 784-64-10 (true -> predicted, test set, all starts):
+    4 -> 9   68
+    5 -> 3   67
+    9 -> 4   60
+    7 -> 2   48
+    9 -> 3   45
+    9 -> 7   43
+    5 -> 6   37
+    2 -> 8   32
+
+wrote results/mnist_runs.dat, _summary.dat, _confusion.dat

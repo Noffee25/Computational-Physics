@@ -1,0 +1,120 @@
+=== XOR with inputs (x1, x2, 1): which network is the cheapest that learns it? ===
+    1000 random starts per learning rate, at most 100000 epochs, success = all |o - t| < 0.1
+
+[1] perceptron 3-1  (1 neurons, 3 weights)
+      alpha =  0.1   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  0.3   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  1.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  3.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha = 10.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5891
+
+[2] 3-1-1  (2 neurons, 5 weights)
+      alpha =  0.1   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.3363
+      alpha =  0.3   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.3352
+      alpha =  1.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.3350
+      alpha =  3.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.3350
+      alpha = 10.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.3334
+
+[3] 3-2-1 linear hidden  (3 neurons, 9 weights)
+      alpha =  0.1   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  0.3   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  1.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha =  3.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.5000
+      alpha = 10.0   learns XOR in   0.0 % of starts,  median epochs      -1.,  mean final E  0.8140
+
+[4] 3-2-1  (3 neurons, 8 weights)
+      alpha =  0.1   learns XOR in  21.5 % of starts,  median epochs   20138.,  mean final E  0.1454
+      alpha =  0.3   learns XOR in  55.6 % of starts,  median epochs   43886.,  mean final E  0.1074
+      alpha =  1.0   learns XOR in  67.4 % of starts,  median epochs   15811.,  mean final E  0.0955
+      alpha =  3.0   learns XOR in  67.5 % of starts,  median epochs    5332.,  mean final E  0.0957
+      alpha = 10.0   learns XOR in  44.4 % of starts,  median epochs   19063.,  mean final E  0.2373
+
+[5] 3-2-1 + output bias  (3 neurons, 9 weights)
+      alpha =  0.1   learns XOR in  82.8 % of starts,  median epochs    7749.,  mean final E  0.0574
+      alpha =  0.3   learns XOR in  82.9 % of starts,  median epochs    2586.,  mean final E  0.0571
+      alpha =  1.0   learns XOR in  83.0 % of starts,  median epochs     778.,  mean final E  0.0566
+      alpha =  3.0   learns XOR in  83.3 % of starts,  median epochs     261.,  mean final E  0.0556
+      alpha = 10.0   learns XOR in  72.6 % of starts,  median epochs     138.,  mean final E  0.0774
+
+[6] 3-3-1  (4 neurons, 12 weights)
+      alpha =  0.1   learns XOR in  89.7 % of starts,  median epochs    7360.,  mean final E  0.0272
+      alpha =  0.3   learns XOR in  97.1 % of starts,  median epochs    2538.,  mean final E  0.0189
+      alpha =  1.0   learns XOR in  98.9 % of starts,  median epochs     769.,  mean final E  0.0167
+      alpha =  3.0   learns XOR in  99.1 % of starts,  median epochs     259.,  mean final E  0.0162
+      alpha = 10.0   learns XOR in  99.4 % of starts,  median epochs      92.,  mean final E  0.0141
+
+[7] 3-4-1  (5 neurons, 16 weights)
+      alpha =  0.1   learns XOR in  99.3 % of starts,  median epochs    6098.,  mean final E  0.0156
+      alpha =  0.3   learns XOR in  99.9 % of starts,  median epochs    2039.,  mean final E  0.0148
+      alpha =  1.0   learns XOR in  99.9 % of starts,  median epochs     613.,  mean final E  0.0148
+      alpha =  3.0   learns XOR in  99.9 % of starts,  median epochs     205.,  mean final E  0.0147
+      alpha = 10.0   learns XOR in 100.0 % of starts,  median epochs      71.,  mean final E  0.0130
+
+[8] 3-1-1 + skip  (2 neurons, 7 weights)
+      alpha =  0.1   learns XOR in  99.9 % of starts,  median epochs   11069.,  mean final E  0.0156
+      alpha =  0.3   learns XOR in 100.0 % of starts,  median epochs    3693.,  mean final E  0.0151
+      alpha =  1.0   learns XOR in 100.0 % of starts,  median epochs    1109.,  mean final E  0.0151
+      alpha =  3.0   learns XOR in 100.0 % of starts,  median epochs     370.,  mean final E  0.0150
+      alpha = 10.0   learns XOR in 100.0 % of starts,  median epochs     109.,  mean final E  0.0150
+
+[9] 1 Gaussian neuron  (1 neurons, 3 weights)
+      alpha =  0.1   learns XOR in  33.2 % of starts,  median epochs     140.,  mean final E  0.3366
+      alpha =  0.3   learns XOR in  32.9 % of starts,  median epochs      46.,  mean final E  0.3380
+      alpha =  1.0   learns XOR in  32.9 % of starts,  median epochs       9.,  mean final E  0.4213
+      alpha =  3.0   learns XOR in   8.7 % of starts,  median epochs      25.,  mean final E  0.7931
+      alpha = 10.0   learns XOR in   1.2 % of starts,  median epochs       2.,  mean final E  0.9720
+
+=== Representative runs (best learning rate, first successful start) ===
+
+[1] perceptron 3-1:  alpha =  1.0,  learned =F (after 100000 epochs),  E(final) = 5.000E-01
+      outputs for 001, 011, 101, 111 :   0.5000   0.5000   0.5000   0.5000
+      output-neuron weights        :   -0.000   -0.000    0.000
+
+[2] 3-1-1:  alpha =  1.0,  learned =F (after 100000 epochs),  E(final) = 3.334E-01
+      outputs for 001, 011, 101, 111 :   0.0043   0.6666   0.6666   0.6667
+      hidden neuron 1          :   0.2117   1.0000   1.0000   1.0000   weights (x1,x2,1):   12.132   12.132   -1.315
+      output-neuron weights        :    7.791   -7.098
+
+[3] 3-2-1 linear hidden:  alpha =  1.0,  learned =F (after 100000 epochs),  E(final) = 5.000E-01
+      outputs for 001, 011, 101, 111 :   0.5000   0.5000   0.5000   0.5000
+      hidden neuron 1          :   0.0527   0.2434   0.2397   0.4304   weights (x1,x2,1):    0.187    0.191    0.053
+      hidden neuron 2          :  -0.2111   0.6926   0.6752   1.5789   weights (x1,x2,1):    0.886    0.904   -0.211
+      output-neuron weights        :    0.646   -0.136   -0.063
+
+[4] 3-2-1:  alpha =  3.0,  learned =T (after 1073 epochs),  E(final) = 4.445E-05
+      outputs for 001, 011, 101, 111 :   0.0055   0.9960   0.9960   0.0051
+      hidden neuron 1          :   0.0041   0.9970   0.9970   1.0000   weights (x1,x2,1):   11.293   11.293   -5.490
+      hidden neuron 2          :   0.1623   0.4716   0.4716   0.8044   weights (x1,x2,1):    1.528    1.528   -1.642
+      output-neuron weights        :   20.932  -32.577
+
+[5] 3-2-1 + output bias:  alpha =  3.0,  learned =T (after 198 epochs),  E(final) = 7.949E-06
+      outputs for 001, 011, 101, 111 :   0.0023   0.9981   0.9981   0.0019
+      hidden neuron 1          :   0.0322   0.9822   0.9822   1.0000   weights (x1,x2,1):    7.413    7.413   -3.404
+      hidden neuron 2          :   0.0001   0.0402   0.0402   0.9444   weights (x1,x2,1):    6.005    6.004   -9.177
+      output-neuron weights        :   13.609  -14.120   -6.529
+
+[6] 3-3-1:  alpha = 10.0,  learned =T (after 74 epochs),  E(final) = 2.318E-06
+      outputs for 001, 011, 101, 111 :   0.0012   0.9997   0.9986   0.0010
+      hidden neuron 1          :   0.0275   0.8995   0.9907   1.0000   weights (x1,x2,1):    8.236    5.756   -3.564
+      hidden neuron 2          :   0.0001   0.2241   0.0140   0.9669   weights (x1,x2,1):    4.618    7.631   -8.873
+      hidden neuron 3          :   0.9790   0.2161   1.0000   0.9935   weights (x1,x2,1):    6.324   -5.132    3.843
+      output-neuron weights        :   14.156  -14.280   -7.263
+
+[7] 3-4-1:  alpha = 10.0,  learned =T (after 73 epochs),  E(final) = 2.240E-06
+      outputs for 001, 011, 101, 111 :   0.0004   0.9988   0.9990   0.0013
+      hidden neuron 1          :   0.2612   0.0245   0.0573   0.0043   weights (x1,x2,1):   -1.761   -2.645   -1.040
+      hidden neuron 2          :   0.6438   0.9862   0.9747   0.9993   weights (x1,x2,1):    3.061    3.676    0.592
+      hidden neuron 3          :   0.9145   0.0225   1.0000   0.9890   weights (x1,x2,1):    8.271   -6.140    2.370
+      hidden neuron 4          :   0.0544   0.0000   0.9723   0.0096   weights (x1,x2,1):    6.414   -8.192   -2.855
+      output-neuron weights        :   -1.022    7.154  -14.045   14.440
+
+[8] 3-1-1 + skip:  alpha = 10.0,  learned =T (after 115 epochs),  E(final) = 8.350E-06
+      outputs for 001, 011, 101, 111 :   0.0014   0.9979   0.9979   0.0024
+      hidden neuron 1          :   0.9857   0.0025   0.0025   0.0000   weights (x1,x2,1):  -10.213  -10.213    4.234
+      output-neuron weights        :  -25.384  -12.260  -12.260   18.472
+
+[9] 1 Gaussian neuron:  alpha =  0.1,  learned =T (after 129 epochs),  E(final) = 3.306E-06
+      outputs for 001, 011, 101, 111 :   0.0019   0.9998   0.9998   0.0017
+      output-neuron weights        :    2.513    2.513   -2.501
+
+wrote results/xor_summary.dat, xor_sweep.dat, xor_curves.dat, xor_map_*.dat
