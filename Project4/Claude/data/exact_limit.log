@@ -1,0 +1,23 @@
+native REAL*4 vs emulated p=24 mismatches (slide unf/fus, radius unf/fus):       0       0       0       0
+done config RANNUM_r4_[0,1)
+done config RANNUM_r4_(0,1]
+done config RAND()_[0,1)
+scan p =  8
+scan p =  9
+scan p = 10
+scan p = 11
+scan p = 12
+scan p = 13
+scan p = 14
+scan p = 15
+scan p = 16
+scan p = 17
+scan p = 18
+scan p = 19
+scan p = 20
+scan p = 21
+scan p = 22
+scan p = 23
+scan p = 24
+exact_limit finished in     61.3 s
+./bin/exact_limit  61.08s user 0.22s system 99% cpu 1:01.63 total

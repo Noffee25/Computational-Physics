@@ -1,0 +1,21 @@
+  blocks     1001 /    20000   t =      10.1 s
+  blocks     2000 /    20000   t =      19.8 s
+  blocks     3001 /    20000   t =      29.5 s
+  blocks     4001 /    20000   t =      39.3 s
+  blocks     5003 /    20000   t =      49.1 s
+  blocks     6000 /    20000   t =      58.8 s
+  blocks     7001 /    20000   t =      68.8 s
+  blocks     8001 /    20000   t =      78.7 s
+  blocks     8999 /    20000   t =      88.7 s
+  blocks    10002 /    20000   t =      98.8 s
+  blocks    10999 /    20000   t =     108.7 s
+  blocks    12002 /    20000   t =     118.8 s
+  blocks    13001 /    20000   t =     128.5 s
+  blocks    14000 /    20000   t =     138.3 s
+  blocks    15001 /    20000   t =     148.0 s
+  blocks    16001 /    20000   t =     157.7 s
+  blocks    17001 /    20000   t =     167.4 s
+  blocks    18001 /    20000   t =     177.1 s
+  blocks    19002 /    20000   t =     186.9 s
+N =  2.000E+11 points in     196.8 s  ( 1.016E+09 points/s, 8 threads)
+./bin/mc_paired 64 20000 10000000 20261123  1472.08s user 6.08s system 750% cpu 3:16.92 total

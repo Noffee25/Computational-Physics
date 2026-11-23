@@ -1,0 +1,2 @@
+naive_single: 10000000000 trials done
+./bin/naive_single 10000000000  91.21s user 0.35s system 87% cpu 1:44.47 total

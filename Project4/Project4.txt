@@ -1,0 +1,12 @@
+On your own: 
+Calculate the value of pi using the method described in class (hit-and-miss on a quadrant of a circle, circumscribed by a square). 
+How fast do we converge to the actual value? (as a function of number of trials, N). 
+Is it similar to the N-1/2 dependence discussed in class? 
+You can make the precision arbitrarily high, but what about the accuracy? 
+Plot your value of pi as a function of number of trials.
+
+Extensions w/ help from Claude: 
+what happens to the accuracy in computing pi if you use the programmatic question "y less than g(x)" instead of "y less or equal than g(x)" in your code? (refer to slides used in class to describe this homework project). 
+Perhaps one of them will be better for accuracy, with precision depending for both just on the number of trials. 
+Perhaps. You will have to explore *very* large values of N to answer this question (use single precision variables only -what if you use double precision?-). 
+Does the choice of random number generator impact the quality of your numerical prediction for pi? (see first project). 

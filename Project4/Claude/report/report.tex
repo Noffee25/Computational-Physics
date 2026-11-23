@@ -1,0 +1,471 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.72in,columnsep=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[font=footnotesize,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+
+\definecolor{accent}{RGB}{28,74,140}
+\hypersetup{pdftitle={Strict or inclusive? Finite-precision accuracy and generator quality in hit-or-miss Monte Carlo estimates of pi},
+  pdfsubject={PHYS 25000 Computational Physics, Project 4},
+  pdfkeywords={Monte Carlo integration, floating-point rounding, random number generators, lattice rules}}
+\definecolor{rulegray}{gray}{0.6}
+\captionsetup[figure]{name=Fig.}
+\graphicspath{{figures/}}
+
+% journal-style headings: "I. INTRODUCTION", "A. Subsection", run-in italic paragraphs
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\normalfont\small\bfseries\filcenter}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt minus 1pt}{0.5em}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\raggedbottom
+\newcommand{\Rfour}{\texttt{REAL*4}}
+\newcommand{\Reight}{\texttt{REAL*8}}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries Strict or inclusive?\par}
+\vspace{5pt}
+{\large\bfseries Finite-precision accuracy and generator quality in\\[1pt]
+hit-or-miss Monte~Carlo estimates of $\pi$\par}
+\vspace{9pt}
+{\small\scshape PHYS 25000 Computational Physics\enspace$\cdot$\enspace Project 4\enspace$\cdot$\enspace November 2026\par}
+\vspace{9pt}
+{\color{rulegray}\rule{0.92\textwidth}{0.4pt}}\par
+\vspace{5pt}
+\begin{minipage}{0.92\textwidth}\small
+\noindent\textbf{Abstract.}
+In exact arithmetic the boundary of the quarter circle has zero area, so the programmatic questions
+``$y<g(x)$'' and ``$y\le g(x)$'' must give the same $\pi$. On a computer they do not. A single-precision
+generator returns only the $2^{24}$ values $x=k\,2^{-24}$, and in \Rfour{} the computed boundary
+$g(x)=\sqrt{1-x^2}$ lies exactly on one of those values for $92.4\%$ of all $x$. Enumerating all
+$2^{48}$ equally likely darts gives the $N\to\infty$ limit exactly: with gfortran's
+\texttt{RANDOM\_NUMBER} the inclusive test converges to $\pi+3.48\times10^{-7}$ and the strict test to
+$\pi+1.28\times10^{-7}$, as a closed-form theory predicts. The strict test is $2.7$ times more accurate
+only because the generator's interval $[0,1)$ already biases the result upward; for $(0,1]$ the ranking
+reverses. Both tests have the same precision, $\sigma_N=\sqrt{\pi(4-\pi)/N}$. A paired simulation with
+$10^{12}$ darts confirms every predicted count within $1.1\sigma$; seeing the bias directly would take
+$N\approx10^{13}$ to $10^{14}$. In \Reight{} the effect shrinks by $2^{29}$, and long before it matters
+single-precision bookkeeping fails: \Rfour{} counters drive the estimate to 4. The random number
+generator matters through its period, lattice and seed. Classic 31-bit congruential generators stop
+improving after one period, and RANDM with the even seed 65536 stays at $\pi+4.9\times10^{-3}$ after
+4096 darts. MINSTD and \texttt{RAND()} are 4--5\% too precise, because
+$16807^{1311}\equiv-116\pmod{2^{31}-1}$ anticorrelates darts 655 apart. Halton points converge as
+$(\ln N)^2/N$.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} Monte Carlo integration $\cdot$ floating-point rounding $\cdot$
+random number generators $\cdot$ lattice rules $\cdot$ accuracy and precision
+\end{minipage}\par
+\vspace{6pt}
+{\color{rulegray}\rule{0.92\textwidth}{0.4pt}}
+\end{center}
+\vspace{2pt}
+}]
+
+\section{Introduction}
+The hit-or-miss method estimates $\pi$ by throwing darts $(x,y)$ uniformly into the unit square and
+counting those under $g(x)=\sqrt{1-x^2}$~\cite{slides,gould}. The fraction of hits estimates $\pi/4$,
+and the programmatic condition for a hit is usually written $y\le g(x)$~\cite{slides}. The estimate
+$\hat\pi_N=4N_{\rm in}/N$ is a binomial average, so its \emph{precision} improves as $N^{-1/2}$
+without limit~\cite{gould,cowan}. Its \emph{accuracy} is a different matter. A computer never draws
+real numbers. It draws from a finite set, and it evaluates $g$ with rounding. A finite set gives the
+boundary a nonzero weight, and then ``$<$'' and ``$\le$'' differ.
+
+We address three questions. (i) Which of $y<g(x)$ and $y\le g(x)$ is more accurate, and why?
+(ii) What changes in double precision? (iii) Does the random number generator change the quality of
+the prediction? Our tools are a closed-form theory and an exhaustive enumeration that gives the
+$N\to\infty$ limit exactly. They are complemented by a paired Monte Carlo run to $N=10^{12}$, a study
+of single-precision bookkeeping, and a comparison of eight generators, including the classic ones
+examined in a companion study~\cite{p1}.
+
+\section{Theory}
+\paragraph{Precision.}
+Each dart is a Bernoulli trial with $p=\pi/4$, so
+\begin{equation}
+  \sigma_N=\sqrt{\pi(4-\pi)/N}\approx1.642/\sqrt N .
+  \label{eq:sigma}
+\end{equation}
+Changing the test changes $p$ by only $5.5\times10^{-8}$. The precision is therefore the same for both
+tests to seven digits, and it depends only on $N$.
+
+\paragraph{Accuracy: the random grid.}
+\Rfour{} \texttt{RANDOM\_NUMBER} (xoshiro256** in gfortran~\cite{xoshiro,libgfortran}) returns
+$x=k h$, $h=2^{-24}$, $k\in\{0,\dots,2^{24}-1\}$: the interval is half-open, so $0$ is possible and
+$1$ is not. An ideal generator of this kind samples the $2^{48}$ lattice points $(kh,lh)$ with equal
+probability. As $N\to\infty$ the estimate therefore converges to
+\begin{equation}
+  \pi_\infty = 4h^2\,C,\qquad C=\sum_{k} n(k),
+  \label{eq:pinf}
+\end{equation}
+where $n(k)$ is the number of grid values $y_l$ that pass the test in column $k$. The bias
+$b=\pi_\infty-\pi$ does not decrease with $N$. It becomes visible only when $\sigma_N<|b|$, that is
+for $N>N^*=\pi(4-\pi)/b^2$.
+
+For the exact test $l^2\le h^{-2}-k^2$ we have $n(k)=\lfloor\sqrt{1-x_k^2}/h\rfloor+1$. The
+Euler--Maclaurin formula for this left-endpoint sum gives
+\begin{equation}
+  \pi_{\rm lat}=\pi+4h+O(h^{4/3}).
+  \label{eq:lat}
+\end{equation}
+The grid includes the axes $x=0$ and $y=0$ but not the edges $x=1$, $y=1$. This is the classic count
+of lattice points in a quadrant, $\pi R^2/4+R+O(R^{2/3})$ with $R=2^{24}$ (van der Corput's bound
+for the remainder).
+
+\paragraph{Why $<$ and $\le$ differ.}
+In \Rfour{} the boundary is itself a correctly rounded \Rfour{} number~\cite{goldberg},
+$\tilde g(x)=\mathrm{fl}\bigl(\sqrt{\mathrm{fl}(1-\mathrm{fl}(x^2))}\bigr)$. For
+$\tilde g\in[\tfrac12,1)$ the floating-point spacing is exactly $h$, the spacing of the $y$ grid.
+The rounded boundary therefore always coincides with one grid value of $y$
+(Fig.~\ref{fig:mech}a). That dart is a hit for $y\le\tilde g$ and a miss for $y<\tilde g$. For
+$\tilde g\in[2^{-m},2^{1-m})$ the spacing is $2^{1-m}h$, and only a fraction $2^{1-m}$ of the
+boundaries land on the grid (Fig.~\ref{fig:mech}b). The fraction of columns with an on-grid boundary
+is
+\begin{equation}
+  q=\sum_{m\ge1}2^{1-m}\,(x_m-x_{m-1}),\quad x_m=\sqrt{1-4^{-m}},
+  \label{eq:q}
+\end{equation}
+which gives $q=0.92395$, or $0.92378$ after removing the columns near $x=0$ where
+$\tilde g$ rounds to exactly 1. Writing $v=\tilde g/h$, the counts are $n_\le=\lfloor v\rfloor+1$
+and $n_<=\lceil v\rceil$. The two differ by one exactly when $v$ is an integer, so a tie occurs with
+probability $qh$ per dart. On the off-grid columns the fractional part of $v$ is uniform, so
+$n_\le-v$ and $n_<-v$ average to $\tfrac12$. On the on-grid columns they are exactly 1 and 0.
+Summing over columns as for Eq.~(\ref{eq:lat}) gives
+\begin{equation}
+  \pi_\infty(\le)=\pi+(4+2q)h,\qquad \pi_\infty(<)=\pi+(4-2q)h .
+  \label{eq:main}
+\end{equation}
+The ties add to a grid bias that is already positive. The strict test therefore ends up closer to
+$\pi$, but this is a property of the $[0,1)$ convention. A $(0,1]$ generator (for example
+$1-$\texttt{RANDOM\_NUMBER}) flips every sign, $\pi_\infty=\pi-(4\mp2q)h$, and then the inclusive
+test is the better one.
+
+\paragraph{The radius test and other precisions.}
+For $x^2+y^2\le1$ (the form used in Ref.~\cite{lanl} and in most textbook codes) a tie
+occurs when the computed sum rounds to exactly 1. The \Rfour{} spacing is $h$ just below 1 and $2h$
+just above it, so with a single final rounding (FMA) every sum in $[1-h/2,\,1+h]$ becomes 1. The
+inclusive test therefore effectively moves the boundary out by $h$ and the strict test moves it in by
+$h/2$, which predicts $\pi_\infty=\pi+(4+\pi)h$ and $\pi+(4-\pi/2)h$. Rounding $x^2$ and $y^2$
+separately changes these values slightly.
+
+\Reight{} has the same structure with $h=2^{-53}$, so every effect shrinks by $2^{29}$.
+\Rfour{} darts tested in \Reight{} arithmetic give no ties at all, for two reasons. First,
+$2^{48}=(2^{24})^2$ is not a sum of two nonzero squares, so no grid point lies on the circle.
+Second, a double-precision $\sqrt{1-x^2}$ cannot round onto the $2^{-24}$ grid. In that case $<$ and
+$\le$ are identical.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_mechanism}
+\caption{Grid darts near the boundary, in units of $h=2^{-24}$. Columns are consecutive \Rfour{}
+abscissae and dots are the grid values of $y$. (a) Near $x=0.6$, $g\approx0.8$, the \Rfour{}
+boundary (bars) lands on a grid value in every column. The orange darts are hits for $\le$ and
+misses for $<$. (b) Near $x=0.95$, $g<\tfrac12$, the \Rfour{} spacing is $h/2$, and only some
+columns have a tie. The dashed line is the exact $\sqrt{1-x^2}$; the bars can differ from it by
+almost $1h$ because $x^2$ is rounded first.}
+\label{fig:mech}
+\end{figure}
+
+\section{Methods}
+All calculations were written in Fortran~2008 and compiled with GNU Fortran using
+\texttt{-ffp-contract=off}, so that every floating-point operation is rounded separately. With
+optimization (\texttt{-O2}) on processors that have fused multiply--add instructions, such as ARM64,
+the compiler silently contracts \texttt{1-x*x} and \texttt{x*x+y*y} into single fused operations; we
+therefore also report these ``fused'' variants.
+
+\paragraph{Exact enumeration.}
+Equation~(\ref{eq:pinf}) is evaluated for every column in emulated $p$-bit arithmetic with
+round-to-nearest-even: in closed form for the slide test, by bisection for the radius test (which is
+monotone in $l$), and with integer square roots for the exact lattice. At $p=24$ the emulation
+reproduces native \Rfour{} arithmetic bit for bit on all $2^{24}$ columns. A scan over $p=8$ to 24
+extrapolates the results to double precision.
+
+\paragraph{Paired simulation.}
+We generated $10^{12}$ \Rfour{} and $2\times10^{11}$ \Reight{} darts and asked every question of every
+dart, so that differences between questions carry only the noise of their rare disagreements.
+Rounding errors are below $2^{-22.4}$, so the floating-point tests are evaluated only where
+$|x^2+y^2-1|<2^{-21}$; this shortcut reproduces the brute-force counts exactly on $10^9$ darts.
+Independent blocks of $10^7$ darts use xoshiro256** streams separated by $2^{128}$ jumps, at about
+$2\times10^9$ darts per second on eight cores.
+
+\paragraph{Generators and validation.}
+Every generator is implemented in exact 64-bit integer arithmetic and checked against the code it
+imitates. Our xoshiro256** reproduces gfortran's \texttt{RANDOM\_NUMBER} bit for bit ($10^7$ values in
+each precision). RANDM and RANDU reproduce the original routines, including the triplets printed in
+Ref.~\cite{randu}. The \texttt{RAND()} emulation matches the intrinsic, and MINSTD returns its
+published check value~\cite{pm}.
+
+\section{Results}
+\subsection{Exact $N\to\infty$ limits}
+Table~\ref{tab:exact} lists the enumerated limits. For \texttt{RANDOM\_NUMBER}, $y<g(x)$ is $2.7$
+times more accurate than $y\le g(x)$. The enumerated tie fraction, $q=0.92381$, agrees with
+Eq.~(\ref{eq:q}) to $3\times10^{-5}$. Equation~(\ref{eq:main}) predicts $5.848h$ and $2.152h$; the
+exact values are both lower by $0.013h$, the mean rounding error of $\tilde g$
+($4\sum_k(\tilde g_k-g_k)=-0.012h$), so the difference $\Delta=4qh=2.2025\times10^{-7}$ is exact.
+Fusing changes only the fourth digit. \Reight{} arithmetic on \Rfour{} darts gives zero ties and
+the exact lattice value. Reversing the interval reverses the ranking, and the coarser $2^{-22}$ grid
+of \texttt{RAND()} gives biases near $10^{-6}$. The radius test shows the same pattern. Its fused
+variant matches the threshold-band prediction: $7.141h$ against $4+\pi=7.142$, and $2.430h$
+against $4-\pi/2=2.429$. Figure~\ref{fig:scan} shows that every bias settles at a constant multiple
+of $h$ for $p=8$ to 24, and translates the biases into $N^*$.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Exact $N\to\infty$ bias from Eq.~(\ref{eq:pinf}) for the inclusive ($\le$) and strict
+($<$) form of each question, in units of the grid step $h$ ($2^{-24}$; $2^{-22}$ for \texttt{RAND()})
+and of $10^{-7}$. Unless noted, darts are equally likely on the \Rfour{} grid $[0,1)$ of
+\texttt{RANDOM\_NUMBER}. Fused: one FMA rounding. Counting ties as $\tfrac12$ gives $3.987h$.}
+\label{tab:exact}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$(\pi_\infty-\pi)/h$} & \multicolumn{2}{c}{$(\pi_\infty-\pi)/10^{-7}$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+question & $\le$ & $<$ & $\le$ & $<$\\
+\midrule
+$y$ vs $g(x)$              & 5.835 & 2.140 & 3.478 & 1.275\\
+\quad fused                & 5.833 & 2.138 & 3.476 & 1.274\\
+$x^2+y^2$ vs 1             & 7.529 & 2.049 & 4.488 & 1.221\\
+\quad fused                & 7.141 & 2.430 & 4.257 & 1.449\\
+$y$ vs $g$, grid $(0,1]$   & $-2.164$ & $-5.860$ & $-1.290$ & $-3.493$\\
+$x^2+y^2$ vs 1, $(0,1]$    & $-0.469$ & $-5.951$ & $-0.280$ & $-3.547$\\
+$y$ vs $g$, \texttt{RAND()} & 4.457 & 3.534 & 10.63 & 8.425\\
+exact lattice, \Reight{} test & \multicolumn{2}{c}{3.9997} & \multicolumn{2}{c}{2.384}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_scan}
+\caption{(a) Exact bias in units of $h=2^{-p}$ for a $p$-bit generator and $p$-bit arithmetic.
+Dashed lines are Eq.~(\ref{eq:main}) and the lattice value $4$. The ranking of the tests is the same
+at every precision. (b) Number of darts needed before the bias equals one standard error, with
+the $p=24$ values extrapolated as $2^{-2p}$ (dashed) to \Reight{}, where $N^*\approx10^{31}$.}
+\label{fig:scan}
+\end{figure}
+
+\subsection{Paired Monte Carlo to $N=10^{12}$}
+With $10^{12}$ \Rfour{} darts (Fig.~\ref{fig:mc}) we counted 54\,931 ties $y=\tilde g$; the
+enumeration predicts $55\,063\pm235$. Relative to the exact integer test, the inclusive count is
+higher by $27\,395\pm172$ (predicted $27\,346$) and the strict count lower by $27\,536\pm173$
+(predicted $27\,718$). The radius test gives $81\,485$ ties against $81\,663\pm286$. All eight
+questions agree with the enumeration within $1.1\sigma$. The estimates themselves, $3.1415948505$
+($\le$) and $3.1415946308$ ($<$), are both $1.3\sigma_N$ above $\pi$. At $N=10^{12}$ the bias floors
+still lie 4.7 and 13 times below $\sigma_N$; they would equal one standard error only at
+$N^*=2.2\times10^{13}$ and $1.7\times10^{14}$. The paired difference needs no such $N$
+(Fig.~\ref{fig:mc}b). It converges to the exact $\Delta=2.203\times10^{-7}$ and is measured as
+$(2.197\pm0.009)\times10^{-7}$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_mc}
+\caption{(a) Error of one $10^{12}$-dart \Rfour{} run for both questions (the curves overlap because
+the darts are shared) and of a $2\times10^{11}$-dart \Reight{} run. The dotted lines are the exact
+\Rfour{} biases, which meet $\sigma_N$ at $N^*$ (circles). (b) Paired difference
+$\hat\pi_\le-\hat\pi_<=4\times(\text{ties})/N$ with Poisson errors, converging to the exact values
+(dashed). In \Reight{} it is exactly zero.}
+\label{fig:mc}
+\end{figure}
+
+\subsection{Precision depends only on $N$}
+Over $10^5$ independent blocks of $10^7$ darts, the standard deviation of
+$z=(\hat\pi-\pi)/\sigma_N$ is $1.0050\pm0.0022$ for every question, identical in every printed digit
+($1.0014\pm0.0050$ in \Reight{}). The mean of $z$ differs between $\le$ and $<$ by exactly
+$\Delta/\sigma_{10^7}=0.00042$: the bias shifts the distribution without widening it.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{fig_rng}
+\caption{Error of one long stream ($10^{10}$ darts) for eight dart sources, with the same
+double-precision test and the seeds of the original routines. The gray region is $|\hat\pi-\pi|<\sigma_N$. Dotted
+lines mark the period and red lines the exact full-period error $\pi_P-\pi$. Every LCG with a
+31-bit state follows $\sigma_N$ until its period and then freezes at its lattice value. RANDM with
+the even seed 65536 freezes at $4.9\times10^{-3}$ after only 4096 darts. The quasi-random Halton
+sequence converges much faster than $N^{-1/2}$.}
+\label{fig:rng}
+\end{figure*}
+
+\subsection{Single-precision bookkeeping}
+Restricting every variable to single precision breaks the calculation long before the tie effect
+becomes visible (Fig.~\ref{fig:naive}; the same \Rfour{} darts and test throughout).
+(A)~\Rfour{} counters are exact up to $2^{24}=16\,777\,216$. Then \texttt{ntry+1.0} rounds back to
+$2^{24}$ and the trial count freezes. Once the hit count also reaches $2^{24}$
+($N\approx2.2\times10^7$), $\hat\pi$ is exactly $4.000$.
+(B)~An \texttt{INTEGER*4} hit counter overflows at $N=2^{31}/(\pi/4)\approx2.73\times10^9$, and
+$\hat\pi$ turns negative.
+(C)~A \Rfour{} running mean, $\hat\pi\leftarrow\hat\pi+(4h_i-\hat\pi)/n$, is the most deceptive.
+Its updates are a few units in the last place and are rounded with a bias. Once $0.86/n$ falls
+below half a unit ($n\approx7\times10^6$), hits no longer move the estimate but misses still do, and
+it freezes at $2.42$.
+(D)~With \texttt{INTEGER*8} counters, a single-precision final division alone moves $\hat\pi$ by up
+to $3.2\times10^{-7}$, more than the tie effect.
+(E)~Kahan-compensated \Rfour{} counters count exactly.
+Measuring a $2\times10^{-7}$ effect therefore needs 64-bit counters and a double-precision ratio, as
+used everywhere else in this report.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_naive}
+\caption{The same $10^{10}$ \Rfour{} darts, accumulated in six ways. (a) \Rfour{} counters (A) freeze
+at $2^{24}$ and drive $\hat\pi$ to 4. An \texttt{INTEGER*4} hit counter (B) overflows at
+$2.73\times10^9$. A \Rfour{} running mean (C) drifts and freezes at 2.42. (b) A \Rfour{} final
+division (D), even of exact counts, disturbs $\hat\pi$ by as much as the tie effect. Compensated
+\Rfour{} counters (E) give the same values as D.}
+\label{fig:naive}
+\end{figure}
+
+\subsection{Double precision}
+With \Reight{} darts and arithmetic the same mechanism operates on the $2^{-53}$ grid. Extrapolating
+Fig.~\ref{fig:scan} gives biases of $6.5\times10^{-16}$ ($\le$) and $2.4\times10^{-16}$ ($<$),
+$10^{-16}$ ties per dart, and $N^*\approx10^{31}$. In $2\times10^{11}$ \Reight{} darts the counts for
+$y\le g$, $y<g$, $x^2+y^2\le1$ and $x^2+y^2<1$ are identical ($157\,079\,822\,996$). The choice
+between $<$ and $\le$ is irrelevant for any feasible $N$.
+
+\subsection{Does the random number generator matter?}
+We drove the same double-precision slide test with eight sources of darts, each with the seed of
+its original routine, so that only the generator differs (Fig.~\ref{fig:rng}, Table~\ref{tab:rng}).
+
+\paragraph{Below the period.}
+Over $10^4$ independent seeds of $N=2^{20}$ darts (two pooled ensembles), $\mathrm{std}(z)$ is
+$0.999$, $0.987$, $0.993$ and $1.001$ ($\pm0.007$) for \texttt{RANDOM\_NUMBER}, MCNP5, RANDU and
+RANDM. The two-dimensional $\pi$ integral does not see RANDU's notorious planes, because they exist
+only in three dimensions~\cite{marsaglia,randu}; there the unit-ball volume converges to
+$3.15426$, $60\sigma$ too high~\cite{p1}.
+
+The two MINSTD-based generators are the exception: the pooled $\mathrm{std}(z)$ is $0.962$ and
+$0.951$, $5.6\sigma$ and $7.3\sigma$ below 1, and both independent ensembles deviate in the same
+direction. Their estimates are too precise. We traced the cause with a
+spectral test of every lag. At lag 1311,
+$16807^{1311}\equiv-116\pmod{2^{31}-1}$, a lattice vector 400 times shorter than typical, so
+$u_{n+1311}=\mathrm{frac}(-116\,u_n)$. Darts 655 and 656 apart are therefore anticorrelated
+($\mathrm{Cov}=-4.9\times10^{-4}$ each). That alone lowers the variance of any run longer than about
+$10^3$ darts by $1.2\%$. A scan of $R(B)=\mathrm{Var}(\text{hits in }B\text{ darts})/[Bp(1-p)]$ along
+one full period shows exactly this step: $R=1.000$ up to $B=512$, $0.9945\pm0.0014$ at 1024, and
+$0.991$ at 2048 to 4096. It then falls to $\approx0.97$ as further short lags enter (for example
+lag 6916, with a vector of length 168). Histogram tests cannot detect this long-lag
+pair correlation~\cite{p1}.
+
+\paragraph{Near and beyond the period.}
+At $N=P/2$ the spread is $0.68$ for RANDM, $0.60$ for MINSTD and $0.65$ for \texttt{RAND()}. These
+are close to $\sqrt{1-N/P}=0.71$, the value for sampling the cycle without replacement. RANDU gives
+$0.92$: consecutive windows of an LCG cycle are not exchangeable samples, so even the spread near
+$P$ is a property of the lattice. Past $P$ the sequence repeats, and the error freezes at the
+full-period value $\pi_P-\pi$ (red lines in Fig.~\ref{fig:rng}). The floor is $-1.1\times10^{-7}$
+for RANDU, $-2.3\times10^{-6}$ for RANDM (pairs on 6539 lines, spectral figure of merit $S_2=0.19$~\cite{p1}),
+$-5.7\times10^{-6}$ for MINSTD and $+5.7\times10^{-6}$ for \texttt{RAND()}. These floors are 9 to
+940 times smaller than $\sigma_N$ at $N=P$, because a full LCG period is a lattice rule rather than
+a random sample. A bad seed can ruin even that. With the even seed 65536, RANDM has a period of only
+8192 numbers~\cite{p1}, and the estimate freezes at $\pi+4.9\times10^{-3}$ after
+4096 darts, which is $298\,\sigma_N$ at $N=10^{10}$. The 63-bit MCNP5 generator~\cite{lanl} and
+\texttt{RANDOM\_NUMBER}, with periods of $2^{62}$ and $2^{255}$ darts, show no saturation.
+
+\paragraph{Quasi-random points and single precision.}
+Halton points~\cite{halton} are not random at all, and they do better. Their error falls roughly as
+$0.6(\ln N)^2/N$, reaching $4\times10^{-8}$ at $N=10^{10}$, 400 times below $\sigma_N$. With random
+Cranley--Patterson shifts~\cite{cp}, $\mathrm{std}(z)=0.041$ at $N=2^{20}$ and $0.011$ at $2^{27}$:
+the binomial ``precision'' of Eq.~(\ref{eq:sigma}) is a property of independent darts, not of the
+method. In \Rfour{} the generator also fixes the output grid, and with it the tie rate. Stored in
+single precision as in their original routines~\cite{randu}, the four LCGs give 16, 15, 46 and 58
+ties over their full periods (RANDU, RANDM, MINSTD, \texttt{RAND()}). That is 4 to $6\times10^{-8}$ per dart,
+consistent with an ideal \Rfour{} generator, so the $<$-versus-$\le$ gap is about $2\times10^{-7}$
+for all of them. In \Rfour{}, RANDU and RANDM even return exactly $1.0$, 16 times per period.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Generators, with the seeds of their original routines. $P$: darts (pairs) per period. $\pi_P-\pi$: exact error
+of a full period, the $N\to\infty$ limit. Ties: $y=\tilde g$ in \Rfour{} over one period. Last two
+columns: $\mathrm{std}(z)$ over independent seeds, at $N=2^{20}$ ($M=10^4$, $\pm0.007$; bold:
+more than $5\sigma$ below 1) and at large $N$ ($M=100$--$1000$, $\pm0.02$--$0.05$): $N=P/2$ for the LCGs,
+where sampling without replacement gives 0.71, and $N=2^{27}$ for \texttt{RANDOM\_NUMBER} and Halton.}
+\label{tab:rng}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+generator & $P$ & $\pi_P-\pi$ & ties & $N=2^{20}$ & large $N$\\
+\midrule
+\texttt{RANDOM\_NUMBER} & $2^{255}$ & --- & --- & 0.999 & 1.003\\
+MCNP5 LCG & $2^{62}$ & --- & --- & 0.987 & ---\\
+MINSTD & $1.07\times10^{9}$ & $-5.7\times10^{-6}$ & 46 & \textbf{0.962} & 0.60\\
+\texttt{RAND()} & $1.07\times10^{9}$ & $+5.7\times10^{-6}$ & 58 & \textbf{0.951} & 0.65\\
+RANDU & $2.68\times10^{8}$ & $-1.1\times10^{-7}$ & 16 & 0.993 & 0.92\\
+RANDM & $2.68\times10^{8}$ & $-2.3\times10^{-6}$ & 15 & 1.001 & 0.68\\
+RANDM (seed 65536) & $4096$ & $+4.9\times10^{-3}$ & 0 & --- & ---\\
+Halton (shifted) & --- & --- & --- & 0.041 & 0.011\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+\section{Conclusions}
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item \emph{$y<g(x)$ or $y\le g(x)$?} In single precision the strict test is more accurate:
+$\pi+1.28\times10^{-7}$ against $\pi+3.48\times10^{-7}$ with \texttt{RANDOM\_NUMBER}, and $1.22$
+against $4.49\times10^{-7}$ for the radius test. The rounded boundary is a grid value for $92.4\%$ of
+all $x$, so ties occur at $5.5\times10^{-8}$ per dart. They add to the $+4h$ bias of the half-open
+grid, and the ranking reverses for $(0,1]$.
+\item \emph{Precision versus accuracy.} The precision depends only on $N$ and is identical for both
+tests. The bias does not average away.
+\item \emph{How large an $N$?} The biases reach one standard error only at $N^*=2.2\times10^{13}$ and
+$1.7\times10^{14}$. A paired comparison at $10^{12}$ measures their difference to $0.4\%$, and
+enumerating all $2^{48}$ darts gives the infinite-$N$ answer exactly.
+\item \emph{Double precision.} Every effect shrinks by $2^{-29}$ ($N^*\sim10^{31}$; no ties in
+$2\times10^{11}$ darts). The real single-precision hazard is bookkeeping: \Rfour{} counters return
+$\hat\pi=4$.
+\item \emph{The generator} matters through its period, lattice, output grid and seed. MINSTD and
+\texttt{RAND()} are 4--5\% too precise ($16807^{1311}\equiv-116$). The 31-bit LCGs freeze after one
+period at errors of $10^{-7}$ to $6\times10^{-6}$. The even seed 65536 leaves $\pi$ wrong by
+$4.9\times10^{-3}$. Halton points converge as $(\ln N)^2/N$.
+\end{enumerate}
+\paragraph{Recommendations.} Use \Reight{} darts, \texttt{INTEGER*8} counters and a
+long-period generator such as \texttt{RANDOM\_NUMBER}. The question of $<$ versus $\le$ then
+disappears below $10^{-15}$.
+
+\paragraph{Data and code availability.} All results use fixed seeds and are exactly
+reproducible. The Fortran programs, data files and validation tests behind every number and
+figure accompany this report.
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength\itemsep{0pt}
+\bibitem{slides} PHYS 25000 Computational Physics, lecture notes on Monte Carlo methods (2026).
+\bibitem{gould} H.~Gould, J.~Tobochnik and W.~Christian, \emph{An Introduction to Computer
+Simulation Methods}, 3rd ed. (Addison-Wesley), Ch.~11.
+\bibitem{cowan} G.~Cowan, ``Monte Carlo techniques,'' in S.~Navas \emph{et al.} (Particle Data
+Group), Phys.\ Rev.\ D \textbf{110}, 030001 (2024).
+\bibitem{p1} Companion report: statistical tests of pseudorandom number generators, PHYS 25000
+Project~1 (2026).
+\bibitem{xoshiro} D.~Blackman and S.~Vigna, ``Scrambled linear pseudorandom number generators,''
+ACM Trans.\ Math.\ Softw.\ \textbf{47}, 36 (2021).
+\bibitem{libgfortran} GNU Fortran runtime library (libgfortran), GCC~16: implementation of
+\texttt{RANDOM\_NUMBER} and \texttt{RAND}.
+\bibitem{lanl} F.~B.~Brown, \emph{Fundamentals of Monte Carlo Particle Transport}, Los Alamos
+National Laboratory report LA-UR-04-8817 (2004).
+\bibitem{goldberg} D.~Goldberg, ``What every computer scientist should know about floating-point
+arithmetic,'' ACM Comput.\ Surv.\ \textbf{23}, 5 (1991).
+\bibitem{pm} S.~K.~Park and K.~W.~Miller, ``Random number generators: good ones are hard to
+find,'' Commun.\ ACM \textbf{31}, 1192 (1988).
+\bibitem{randu} P.~Young, ``Randu: a bad random number generator,'' lecture notes, Physics 115/242,
+University of California, Santa Cruz (2001).
+\bibitem{marsaglia} G.~Marsaglia, ``Random numbers fall mainly in the planes,'' Proc.\ Natl.\ Acad.\
+Sci.\ USA \textbf{61}, 25 (1968).
+\bibitem{halton} J.~H.~Halton, ``On the efficiency of certain quasi-random sequences of points in
+evaluating multi-dimensional integrals,'' Numer.\ Math.\ \textbf{2}, 84 (1960).
+\bibitem{cp} R.~Cranley and T.~N.~L.~Patterson, ``Randomization of number theoretic methods for
+multiple integration,'' SIAM J.\ Numer.\ Anal.\ \textbf{13}, 904 (1976).
+\end{thebibliography}}
+
+\end{document}

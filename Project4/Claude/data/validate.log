@@ -1,0 +1,14 @@
+[pass] xoshiro256** vs RANDOM_NUMBER REAL*4: 10000000 values identical
+[pass] xoshiro256** vs RANDOM_NUMBER REAL*8: 10000000 values identical
+[pass] RAND() emulation vs intrinsic RAND(): 20000000 values identical
+[pass] RANDM int64 vs example3.f (seed 77777): 20000000 values identical
+[pass] RANDM int64 vs example3.f (seed 65536): 20000000 values identical
+[pass] RANDU int64 vs randu.pdf (seed 314159): 20000000 values identical
+       randu.pdf triplets (x, y, z, 9x-6y+z) from seed 314159:
+         0.58781  0.52555  0.86299   3.00000
+         0.44801  0.92114  0.49477  -1.00000
+         0.67837  0.61729  0.59842   3.00000
+[pass] MINSTD: x_10000 = 1043618065 (Park & Miller 1988 check value)
+[pass] Halton (2,3): first points (1/2,1/3), (1/4,2/3), (3/4,1/9)
+[pass] rnd(v,24) vs REAL*4 conversion: 20000000 values identical
+ALL VALIDATION CHECKS PASSED
