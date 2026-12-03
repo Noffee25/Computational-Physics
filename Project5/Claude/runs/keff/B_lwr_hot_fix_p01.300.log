@@ -1,0 +1,22 @@
+ region 1  U235      7.181078E-04
+ region 1  U238      2.216313E-02
+ region 1  O16       4.576248E-02
+ region 3  Zr        4.330576E-02
+ region 4  H1        4.679909E-02
+ region 4  O16       2.339955E-02
+ cycle   10  k =  1.34875  bank =    26912
+ cycle   20  k =  1.34046  bank =    26769
+ cycle   30  k =  1.34976  bank =    27025
+ cycle   40  k =  1.35136  bank =    27070
+ cycle   50  k =  1.34508  bank =    26866
+ cycle   60  k =  1.36055  bank =    27188
+ cycle   70  k =  1.33323  bank =    26660
+ cycle   80  k =  1.35074  bank =    26989
+ cycle   90  k =  1.33202  bank =    26591
+ cycle  100  k =  1.33709  bank =    26780
+ cycle  110  k =  1.33359  bank =    26683
+ cycle  120  k =  1.34659  bank =    26876
+ cycle  130  k =  1.37465  bank =    27486
+ cycle  140  k =  1.34636  bank =    26955
+ cycle  150  k =  1.33636  bank =    26651
+ k-inf =  1.34779 +- 0.00083

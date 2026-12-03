@@ -1,0 +1,12 @@
+{
+ "graphite (CP-1)": {
+  "n_hist": 60,
+  "median_coll_to_thermal": 93.0,
+  "frac_reaching_thermal": 0.9
+ },
+ "water (PWR)": {
+  "n_hist": 80,
+  "median_coll_to_thermal": 22.0,
+  "frac_reaching_thermal": 0.6125
+ }
+}

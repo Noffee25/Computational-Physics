@@ -1,0 +1,9 @@
+# migration in an infinite homogeneous medium; rng = xoshiro256** (splitmix64-seeded)
+# eloss_fix = T
+# quantity  value  std_error   (tau(E) = <r^2>/6 at first collision below E)
+tau_to_ 1.000E-03 =   2.078352E+02  4.835133E-01   fraction reaching:  0.999735
+tau_to_ 1.460E-06 =   2.958017E+02  6.188433E-01   fraction reaching:  0.998570
+tau_to_ 6.250E-07 =   3.073574E+02  6.387246E-01   fraction reaching:  0.997835
+tau_to_ 1.000E-07 =   3.323334E+02  6.812949E-01   fraction reaching:  0.994955
+L2_thermal =   2.263489E+03  7.780512E+00   fraction:  0.994955
+M2_total   =   2.585137E+03

@@ -1,0 +1,6 @@
+&run
+ mode = 'migrate', geom = 'homog', moderator = 'water', water_xs = 'analytic', fuel = 'none'
+ rho_mod = 0.71, nhist = 400000, seed = 15739
+ eloss_fix = .false.
+ outprefix = 'water0.71_analytic_fix_false'
+/

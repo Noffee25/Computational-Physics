@@ -1,0 +1,5 @@
+# MODEL A (course model): black lumps in a periodic lattice, class physics
+# geom=rod moderator=water  rng=xoshiro256** (splitmix64-seeded)
+# lump radius =    0.4750 cm  rho_mod =    0.7000  ecut_good(MeV)=  0.5000e-3  eloss_fix= F  lambert= F
+# pitch  gap(=pitch-2r)  N  P_hit  P_hit_thermal(<0.1eV)  P_hit_good(<ecut_good)  P_absmod  <sigf>(b)  err  <v*sigf>(m/s*b)  err  <ncoll>  <path>(cm)  P_hit_1eV-1keV  P_hit>0.1MeV  P_hit<0.0253eV
+    3.000    2.050   200000  0.981525  0.084125  0.209380  0.018475  6.29661E+01  4.21056E-01  1.35759E+07  2.68317E+04  5.80534E+00  1.14271E+01  0.117045  0.603820  0.077600

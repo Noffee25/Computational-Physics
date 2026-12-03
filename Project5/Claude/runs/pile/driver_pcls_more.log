@@ -1,0 +1,4 @@
+3 jobs on 3 cores -> /home/noah/Downloads/Computational-Physics/Project5/Claude/runs/pile
+  P_build_cls_L44                          rc=0   140.5s
+  P_build_cls_L46                          rc=0   141.1s
+  P_build_cls_L48                          rc=0   141.8s

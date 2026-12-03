@@ -127,21 +127,7 @@ program oppenheimer
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 
     ! open (unit=1, file='transmitSpectrumOptimalD.out', status='unknown')
     ! backct = 0

@@ -1,0 +1,15 @@
+&run
+ mode = 'course'
+ geom = 'sphere'
+ moderator = 'graphite'
+ pitch_list = 9.84
+ rfuel = 3.296
+ rho_mod = 1.62
+ eloss_fix = .false.
+ lambert = .false.
+ nhist = 200000
+ seed = 248514
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'cp1_metal_p0009.840'
+/

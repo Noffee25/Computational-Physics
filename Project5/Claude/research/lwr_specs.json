@@ -1,0 +1,923 @@
+{
+  "summary": "Citable LWR lattice data for the PHYS250 HW5 extension (CP-1 vs. LWR lattice-spacing study). (1) Westinghouse 17x17 PWR: two fully documented public geometries exist. BEAVRS rev. 2.0.2 (0.360-in rod): pellet r 0.39218 cm, clad 0.40005/0.45720 cm, pitch 1.25984 cm, assembly pitch 21.50364 cm, 264 rods + 24 GT + 1 IT, 365.76 cm active, Zircaloy-4, UO2 10.30-10.36 g/cc, 2250 psia, HZP 560 F. VERA/CASL (Watts Bar 1, 0.374-in rod; ORNL/TM-2021/2330 gives the same clad and pitch for the Westinghouse 17x17 Standard design, and the AP1000 DCD reportedly also uses 0.374 in, not verified): pellet r 0.4096 cm, clad 0.418/0.475 cm, pitch 1.26 cm, 94.5% TD of 10.96 g/cc (effective 10.257 g/cc), inlet 565 K, HFP core average 585 K (outlet about 598 K / 325 C by energy balance, derived), HZP moderator 0.743 g/cc, HZP BOC boron about 1300 ppm. AP1000 (ONR/HSE, Westinghouse): 157 x 17x17 assemblies, 4.26 m active, 2.35-4.95% U-235, ZIRLO, HZP startup boron 1313 ppm. AP1000 DCD Tier 2 Table 4.1-1 could NOT be read because nrc.gov returns 403 to automated clients, so those numbers are low confidence. (2) BWR: GE14-like 10x10 (pitch 1.30 cm, rod OD 1.03 cm), GE-9 and Peach Bottom 8x8 (pitch 1.6256 cm, OD 1.2268 cm), ATRIUM-10 (pitch 1.295 cm, OD 1.006 cm, 13.406 cm channel). VVER-1000: hexagonal pitch 12.75 mm, rod OD 9.1 mm, 312 rods. CANDU 6: 28.575 cm square pitch, 37-element bundle, D2O. (3) Pin-cell k-inf benchmarks: the best match for a simplified cold MC is JEFF Report 15 UOX (NEA 1999). It is 293 K and unborated: UO2 r = 0.40 cm (3.0 wt%), Zr clad to 0.45 cm, water to 0.6770275 cm (= square pitch 1.2 cm). Continuous-energy MC k-inf = 1.3873-1.3881 (cylinder) and 1.3891-1.3901 (square, five MC results; MCNP-4B 1.38979 +/- 0.00007). With the water density cut by 30%, k-inf drops by 0.053. Also documented: VERA Problem 1A (HZP 565 K, 1300 ppm) k = 1.187038 +/- 0.000054 (Rev. 4); Mosteller Doppler-defect HZP 600 K, 1400 ppm (ENDF/B-VII.0, 3.1 wt%: 1.17741 +/- 0.00029); UAM TMI-1 unborated HZP (ensemble mean 1.430); UAM KRITZ-2 cold unborated pin cells (1.239 and 1.270). (4) Water (NIST WebBook / IAPWS-95): 0.998207 g/cc at 20 C (N_H2O = 0.033368 /b-cm); 0.742719 g/cc at 565 K and 2250 psia (0.024828 /b-cm); 0.700484 at 585 K; 0.704786 at 310 C. (5) Under-moderation: DOE-HDBK-1019/2-93 (NP-03 pp. 25-31), 10 CFR 50 App. A GDC 11, and ONR are verbatim-quoted. Nguyen et al. (Sci. Rep. 2021) give actual assembly H/U about 4.1 vs optimum about 9 for 5 w/o at HFP; that optimum corresponds to Vm/Vf about 4.3 (derived), vs actual Vm/Vf of 1.67 (pin) or 1.95 (assembly). Boron makes the MTC less negative: HZP ITC is only -1.7 pcm/F at 975-1405 ppm (BEAVRS), and the AP1000 HZP MTC is -1.12 pcm/F at 1313 ppm. Textbook (Lamarsh, Duderstadt & Hamilton, Stacey) page locators could not be verified online.",
+  "facts": [
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "fuel pellet radius (diameter)",
+      "value": "0.39218 (diameter 0.3088 in = 0.78435 cm)",
+      "unit": "cm",
+      "source": "Horelik, Herman, Forget, Smith, BEAVRS benchmark specification rev. 2.0.2 (MIT CRPG, 2018), https://crpg.mit.edu/wp-content/uploads/2024/07/BEAVRS_2.0.2_spec.pdf",
+      "locator": "Sec. 2.2.1 Fig. 2 (p. 5); Source 8 (p. 83)",
+      "quote": "It can be inferred that the diameter of the fuel pellet that this radius was derived as was 0.3088 in.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "cladding inner radius; cladding thickness",
+      "value": "0.40005 cm; 0.0225 in (0.05715 cm)",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2, https://crpg.mit.edu/wp-content/uploads/2024/07/BEAVRS_2.0.2_spec.pdf",
+      "locator": "Fig. 2 (p. 5); Source 9 (p. 84)",
+      "quote": "It can be inferred that the cladding thickness is 0.0225 in.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "cladding outer radius (rod OD)",
+      "value": "0.45720 (OD 0.36 in = 0.9144 cm) [0.360 in is the rod size of the Westinghouse 17x17 OFA/Vantage-5 family; this label is general knowledge and is not stated in BEAVRS]",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2, https://crpg.mit.edu/wp-content/uploads/2024/07/BEAVRS_2.0.2_spec.pdf",
+      "locator": "Fig. 2 (p. 5); Source 10 (p. 85)",
+      "quote": "It can be inferred that the diameter of the fuel rod is 0.36 in.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "pellet-clad gap (helium)",
+      "value": "radial 0.00787 cm (diametral 0.01574 cm = 0.0062 in); helium 0.0015981 g/cc",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2 (derived from Fig. 2 radii; He density Table 13)",
+      "locator": "Fig. 2 (p. 5), Table 13 (p. 48)",
+      "quote": "2 0.40005 Helium",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "fuel pin (rod) pitch",
+      "value": "1.25984 (0.496 in)",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2, https://crpg.mit.edu/wp-content/uploads/2024/07/BEAVRS_2.0.2_spec.pdf",
+      "locator": "Table 2 (p. 13); Source 31 (p. 107)",
+      "quote": "Pin Lattice Pitch 1.25984 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "fuel assembly pitch",
+      "value": "21.50364 (8.466 in)",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 2 (p. 13); Source 30 (p. 106)",
+      "quote": "Fuel Assembly Lattice Pitch 21.50364 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "active fuel length",
+      "value": "365.76 (144 in)",
+      "unit": "cm",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 1 (p. 3); Source 5 (p. 80)",
+      "quote": "Active Fuel Length 365.76 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (BEAVRS, 0.360-in rod)",
+      "quantity": "fuel rods / guide tubes / instrument tubes per assembly; assemblies in core",
+      "value": "264 / 24 / 1; 193 assemblies",
+      "unit": "count",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 1 (p. 3), Table 2 (p. 13)",
+      "quote": "No. Fuel Rods 264 ... No. Guide Tube Positions 24 ... No. Instrument Tube Positions 1",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (BEAVRS)",
+      "quantity": "UO2 density by enrichment zone (from utility heavy-metal loadings, i.e. smeared)",
+      "value": "1.6%: 10.31341; 2.4%: 10.29748; 3.1%: 10.30166; 3.2%: 10.34115; 3.4%: 10.35917 (about 94.0-94.5% of 10.96)",
+      "unit": "g/cm3",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Tables 4-8 (pp. 43-45); derivation in Source 49 (pp. 126-127)",
+      "quote": "Table 6 - Fuel 3.1% Enriched ... Density (g/cc) 10.30166",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (BEAVRS)",
+      "quantity": "enrichments (w/o U-235)",
+      "value": "cycle 1: 1.60, 2.40, 3.10; cycle 2 feed: 3.20, 3.40",
+      "unit": "wt%",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 1 (p. 3)",
+      "quote": "Region 1 (cycle 1) 1.60 ... Region 3 (cycle 1) 3.10 ... Region 4B (cycle 2) 3.40",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (BEAVRS)",
+      "quantity": "cladding material, density and composition",
+      "value": "Zircaloy-4, 6.55 g/cc; weight fractions O 0.00125, Fe 0.0021, Cr 0.0010, Sn 0.0145, Zr 0.98115 (balance) (from CASMO-4 manual)",
+      "unit": "g/cm3, wt%",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 16 (p. 50); Source 61 (p. 143)",
+      "quote": "The density of Zircaloy 4 was referenced from the CASMO-4 manual to be ρzr = 6.55 g/cc.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (BEAVRS)",
+      "quantity": "borated water (Table 17) density and number densities",
+      "value": "0.740582068 g/cc; H-1 4.9456e-2, O-16 2.4673e-2, B-10 7.9714e-6, B-11 3.2247e-5 atoms/(b cm); these B densities imply about 977 ppm B (derived), consistent with the 975 ppm cycle-1 HZP critical boron",
+      "unit": "g/cm3; 1/(b cm)",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 17 (p. 51); Source 62 (p. 144)",
+      "quote": "For a given reactor pressure and temperature, density of water is obtained from NIST.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR operating conditions (BEAVRS plant)",
+      "quantity": "core power; operating pressure; flow",
+      "value": "3411 MWth; 2250 psia (15.51 MPa); 61.5e6 kg/h (5% assumed bypass)",
+      "unit": "MWth; psia; kg/h",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 1 (p. 3)",
+      "quote": "Core Power 3411 MWth ... Operating Pressure 2250 psia",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR operating conditions (BEAVRS plant)",
+      "quantity": "HZP physics-test inlet temperature and boron (cycle 1)",
+      "value": "560 F (566.5 K), 975 ppm, 25 MWth",
+      "unit": "F; ppm",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 21 (p. 63)",
+      "quote": "Core Power 25 MWth ... Inlet Coolant Temperature 560° F",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR soluble boron and MTC (BEAVRS measured)",
+      "quantity": "HZP all-rods-out critical boron and isothermal temperature coefficient",
+      "value": "cycle 1: 975 ppm, ITC -1.75 pcm/F; cycle 2: 1405 ppm, ITC -1.71 pcm/F",
+      "unit": "ppm; pcm/F",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Tables 22-23 (pp. 65-66)",
+      "quote": "All Rods Out (ARO) 975 ... ARO -1.75",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR soluble boron range (BEAVRS measured letdown)",
+      "quantity": "HFP critical boron vs burnup",
+      "value": "cycle 1: 599 ppm at 4 EFPD to 0 ppm at 326 EFPD; cycle 2: 918 ppm at 13 EFPD to 104 ppm at 257 EFPD",
+      "unit": "ppm",
+      "source": "BEAVRS spec rev. 2.0.2",
+      "locator": "Table 24 and Fig. 59 (pp. 69-70)",
+      "quote": "Table 24: Boron Letdown Curve Data for Cycles 1 and 2.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (VERA / Watts Bar 1, 0.374-in rod)",
+      "quantity": "pellet radius; clad inner/outer radius; rod pitch",
+      "value": "0.4096; 0.418 / 0.475; 1.26 (pellet D 0.3225 in, rod OD 0.374 in = 0.95 cm, pitch 0.496 in)",
+      "unit": "cm",
+      "source": "Godfrey, VERA Core Physics Benchmark Progression Problem Specifications, CASL-U-2012-0131-004 Rev. 4 (ORNL, 29 Aug 2014), https://corephysics.com/docs/CASL-U-2012-0131-004.pdf (also Rev. 2, OSTI 3015560, https://www.osti.gov/servlets/purl/3015560)",
+      "locator": "Rev. 4 Sec. 1.1 Table 1 (p. 4) [Rev. 2: p. 3]",
+      "quote": "Pellet Radius 0.4096 cm ... Inner Clad Radius 0.418 cm ... Outer Clad Radius 0.475 cm ... Rod Pitch 1.26 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (VERA / Watts Bar 1, 0.374-in rod)",
+      "quantity": "rod height; fuel stack; plenum; materials; dimension basis",
+      "value": "385.1 cm rod; 365.76 cm stack; 16.0 cm plenum; Zircaloy-4 clad, He fill; all dimensions given cold",
+      "unit": "cm",
+      "source": "VERA spec Rev. 4 (CASL-U-2012-0131-004)",
+      "locator": "Sec. 1 and Table 1 (p. 4)",
+      "quote": "All input is provided at cold conditions.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 geometry (VERA / Watts Bar 1, 0.374-in rod)",
+      "quantity": "guide/instrument tube radii; assembly pitch; inter-assembly half gap",
+      "value": "GT 0.561/0.602 cm; IT 0.559/0.605 cm; 21.50 cm; 0.04 cm (24 GT + 1 IT, 264 rods)",
+      "unit": "cm",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 1.2 Table 2 (p. 5); Table 4 (p. 7)",
+      "quote": "Assembly Pitch 21.50 cm ... Inter-Assembly Half Gap 0.04 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (VERA)",
+      "quantity": "UO2 theoretical density; pellet density (% TD); effective cylinder density",
+      "value": "TD 10.96 g/cc; 94.5% TD = 10.36 g/cc; effective 10.257 g/cc (dish/chamfer corrected)",
+      "unit": "g/cm3",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 2.2 (p. 18)",
+      "quote": "The fuel pellet density is listed in Reference 1 as 94.5% of theoretical (10.96 g/cc), which is 10.36 g/cc.",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (VERA)",
+      "quantity": "WBN1 cycle 1 enrichments; U-234/U-236 correlations",
+      "value": "2.11, 2.619, 3.10 wt%; U-234 = 0.007731 w^1.0837, U-236 = 0.0046 w",
+      "unit": "wt%",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 2.1 Table 17 (p. 18)",
+      "quote": "with as-built enrichments of 2.11, 2.619, and 3.10",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR 17x17 materials (VERA)",
+      "quantity": "Zircaloy-4 density",
+      "value": "6.56",
+      "unit": "g/cm3",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 2 (p. 18)",
+      "quote": "The default density for Zircaloy-4 is 6.56 g/cc",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR operating conditions (VERA / Watts Bar 1)",
+      "quantity": "inlet T; HFP core-average T; pressure; power; flow; HZP BOC critical boron; U loading",
+      "value": "565 K (557.7 F); 585 K (592.8 F); 2250 psi; 3411 MW; 144.7 Mlb/h, 9% bypass; 1291 ppm (1300 used); 88.808 MTU",
+      "unit": "K; psia; MWth; ppm",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 3 Table 18 (p. 19)",
+      "quote": "Cycle 1 HZP BOC ARO critical soluble boron concentration 1291 ppm",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR operating conditions (VERA / Watts Bar 1)",
+      "quantity": "moderator density at HZP and at 600 K (2250 psia)",
+      "value": "0.743 g/cc at 565 K; 0.661 g/cc at 600 K",
+      "unit": "g/cm3",
+      "source": "VERA spec Rev. 4",
+      "locator": "Sec. 2 (p. 18); Table P1-1 (p. 20)",
+      "quote": "The moderator density for the WBN1 core at hot-zero-power (HZP) conditions is 0.743 g/cc based on conditions of 565K and 2250 psi",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR operating conditions (VERA / Watts Bar 1)",
+      "quantity": "coolant outlet temperature (energy balance; not given in VERA)",
+      "value": "vessel mixed-mean outlet about 324.5 C (597.7 K, 616 F, 0.668 g/cc); core exit with 9% bypass about 327.4 C (600.5 K, 621 F, 0.660 g/cc); from 3411 MW, 144.7 Mlb/h, inlet 565 K, NIST enthalpies at 2250 psia",
+      "unit": "C",
+      "source": "Derived (this work) from VERA Table 18 and NIST WebBook enthalpies; lwr_derived.py (wbn1_energy_balance)",
+      "locator": "-",
+      "quote": "",
+      "confidence": "medium"
+    },
+    {
+      "topic": "PWR 17x17 geometry (W 17x17 STD, ORNL)",
+      "quantity": "fuel radius; clad IR/OR; thimble IR/OR; pitch; height; UO2 density",
+      "value": "0.410; 0.418/0.475; 0.572/0.612; 1.260; 365.760 cm; 10.41 g/cc = 95% TD at 5 wt% (Zircaloy-4)",
+      "unit": "cm; g/cm3",
+      "source": "Shaw & Clarity, Impacts of LEU+ and ATF on Fresh Fuel Storage Criticality Safety, ORNL/TM-2021/2330 (Feb 2022), https://info.ornl.gov/sites/publications/Files/Pub170807.pdf",
+      "locator": "Sec. 2.3.1 (p. 4), body Table 2 'W 17 × 17 STD nominal assembly geometric parameters' (numbered Table 1 in the List of Tables)",
+      "quote": "5 wt % enriched UO2 with a density of 10.41 g/cm3 corresponding to 95% of theoretical density",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 (Westinghouse 17x17 XL)",
+      "quantity": "core size, active length, enrichment, cycle, burnup",
+      "value": "157 assemblies of 17x17, 4.26 m active fuel, 2.35-4.95% U-235; designed for an 18-month fuel cycle with 93% capacity factor and region-average discharge burn-ups as high as 60 000 MWd/t",
+      "unit": "-",
+      "source": "HSE (UK), Public Report on the Generic Design Assessment of New Nuclear Reactor Designs: Westinghouse Electric Company LLC AP1000 Nuclear Reactor. Conclusions of the Fundamental Safety Overview (Step 2 of the GDA Process), 2008, https://www.onr.org.uk/media/documents/gda/reports/ap1000public.pdf",
+      "locator": "'Main features of the design and safety systems' (p. 9 of 27)",
+      "quote": "The reactor core is comprised of 157, 4.26 m 17 x 17 fuel assemblies containing 2.35–4.95% enriched U235.",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 (Westinghouse 17x17 XL)",
+      "quantity": "assembly layout and cladding",
+      "value": "264 fuel rods, 24 guide thimbles, 1 central instrument tube; ZIRLO cladding; similar to 17x17 Robust / XL Robust",
+      "unit": "-",
+      "source": "ONR, Step 4 Fuel and Core Design Assessment of the Westinghouse AP1000 Reactor, ONR-GDA-AR-11-005 Rev. 0 (11 Nov 2011), https://www.onr.org.uk/media/u4lfr3hq/ap1000-fcd-onr-gda-ar-11-005-r-rev-0.pdf",
+      "locator": "paras 30, 32, 34 (p. 6)",
+      "quote": "An AP1000 fuel assembly consists of 264 fuel rods in a 17x17 square array.",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 soluble boron",
+      "quantity": "initial boron concentration (with extensive burnable absorbers)",
+      "value": "< 1000 ppm",
+      "unit": "ppm",
+      "source": "ONR-GDA-AR-11-005",
+      "locator": "paras 84 (p. 11) and 96 (p. 13)",
+      "quote": "The design proposed has an initial boric acid concentration below 1000ppm.",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 soluble boron",
+      "quantity": "boron changes during load follow (MSHIM gray rods)",
+      "value": "gray rod cluster assemblies compensate power-level reactivity changes, so soluble boron need not be changed for load follow",
+      "unit": "-",
+      "source": "ONR-GDA-AR-11-005 (2011), https://www.onr.org.uk/media/u4lfr3hq/ap1000-fcd-onr-gda-ar-11-005-r-rev-0.pdf",
+      "locator": "para 47 (p. 7)",
+      "quote": "This minimises the need for changes to the concentration of soluble boron.",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 HZP physics (computed)",
+      "quantity": "first-core HZP startup critical boron; boron worth; DTC; MTC; ITC (Monte Carlo reference)",
+      "value": "Monte Carlo (KENO/SHIFT): 1313 +/- 0.1 ppm; boron worth -9.6 +/- 0.08 pcm/ppm; DTC -1.54 +/- 0.03 pcm/F; MTC -1.12 +/- 0.04 pcm/F; ITC -2.66 +/- 0.05 pcm/F. VERA-CS: 1310 ppm; -9.4 pcm/ppm; DTC -1.72; MTC -1.50; ITC -3.22 pcm/F",
+      "unit": "ppm; pcm/ppm; pcm/F",
+      "source": "Franceschini, Oelrich Jr, Gehin, Simulation of AP1000 first core with VERA, Nuclear Engineering International, May 2014, pp. 33-35, https://westinghousenuclear.com/media/3y3gcekh/simulation-of-ap1000-first-core-with-vera.pdf",
+      "locator": "Table 1 'AP1000 PWR startup physics simulation results' (p. 34)",
+      "quote": "Startup critical boron 1313 ± 0.1 1310 -3 ppm",
+      "confidence": "high"
+    },
+    {
+      "topic": "AP1000 DCD Tier 2 Table 4.1-1 (NOT verified)",
+      "quantity": "nominal core/fuel parameters",
+      "value": "3400 MWt; 2250 psia; rod OD 0.374 in (0.950 cm); clad 0.0225 in; pellet D 0.3225 in (0.819 cm); rod pitch 0.496 in (1.260 cm); active length 168 in (426.7 cm); Tin about 535 F, Tout about 610 F",
+      "unit": "mixed",
+      "source": "Westinghouse AP1000 Design Control Document Rev. 19, Tier 2 Ch. 4, Sec. 4.1 (NRC ADAMS ML11171A443), https://www.nrc.gov/docs/ML1117/ML11171A443.pdf; Sec. 4.2 ML11171A444; Rev. 16 Sec. 4.1 ML071580895",
+      "locator": "Table 4.1-1 'Reactor Design Comparison' (Sheets 1-3, p. 4.1-7 ff.). NOT fetched: nrc.gov returned HTTP 403 to curl and WebFetch",
+      "quote": "",
+      "confidence": "low"
+    },
+    {
+      "topic": "AP1000 DCD (partially verified)",
+      "quantity": "normal operating pressure; pellet density",
+      "value": "2250 psia (DCD Rev. 16 Sec. 4.1 text, read via docslib.org preview); about 95.5% TD (DCD Rev. 16 Sec. 4.2 text, seen only in a search-engine snippet)",
+      "unit": "psia; % TD",
+      "source": "AP1000 DCD Rev. 16 Tier 2 Sec. 4.1 (ML071580895) and Sec. 4.2 (ML071580896); preview https://docslib.org/doc/7212591/reactor-ap1000-design-control-document",
+      "locator": "Sec. 4.1 text; Sec. 4.2 text",
+      "quote": "normal operating pressure of 2250 psia",
+      "confidence": "medium"
+    },
+    {
+      "topic": "PWR cladding alloys",
+      "quantity": "nominal compositions (wt%)",
+      "value": "Zircaloy-4: Sn 1.3, Fe 0.2, Cr 0.1; ZIRLO: Sn 1.0, Nb 1.0, Fe 0.1; Optimized ZIRLO: Sn 0.67, Nb 1.0, Fe 0.1; M5: Nb 1.0, O 0.14; E110 (VVER): Nb 1.0",
+      "unit": "wt%",
+      "source": "Motta, Couet, Comstock, Corrosion of Zirconium Alloys Used for Nuclear Fuel Cladding, Annu. Rev. Mater. Res. 45:311-343 (2015), doi:10.1146/annurev-matsci-070214-020951, https://www.nuce.psu.edu/Motta/Publications/124_Motta_ARoMR_2015.pdf",
+      "locator": "Table 1 (p. 314); quote on p. 315",
+      "quote": "Throughout the 1990s and 2000s, ZIRLO and M5 became the dominant alloys for the replacement of Zircaloy-4 in PWRs.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "geometry",
+      "value": "3-region cylinder: UO2 r = 0.4 cm, Zr clad to 0.45 cm (no gap), H2O to 0.6770275 cm (equal area to a square cell of pitch 1.2 cm); zero leakage; Vm/Vf = 1.599",
+      "unit": "cm",
+      "source": "Rowlands et al., LWR Pin Cell Benchmark Intercomparisons, JEFF Report 15 (OECD/NEA, Sept 1999), https://www.oecd-nea.org/science/docs/pubs/pin_cell.pdf",
+      "locator": "Appendix 1 (p. 37)",
+      "quote": "The outer radii of the three regions are 0.4 cm, 0.45 cm and 0.6770275 cm. This outer radius corresponds to a square cell with L/2 = 0.6 cm.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "number densities (atoms/b-cm); no boron",
+      "value": "U-235 7.0803e-4, U-238 2.2604e-2, O-16 4.6624e-2 (= 3.0 wt% U-235, 10.45 g/cc UO2); Zr 4.3241e-2; water as printed H 6.6988e-2, O 3.3414e-2, 'Alternatively H2O 0.033494' (about 1.002 g/cc; H/2 = 0.033494, so the printed O value looks like a digit slip, immaterial for k). Cases 2-4: H 4.6892e-2, O 2.3390e-2, H2O 2.3446e-2 (0.7 x density)",
+      "unit": "1/(b cm)",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Appendix 1 Compositions (p. 37)",
+      "quote": "Alternatively H2O 0.033494 0.023446",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "temperatures of the four zero-leakage cases",
+      "value": "Case 1 and 2: 293 K all regions; Case 3: fuel 900 K, clad 600 K, coolant 550 K; Case 4: 550 K isothermal (cases 2-4 at 0.7 x water density)",
+      "unit": "K",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Appendix 1 (p. 37)",
+      "quote": "Cases 1 and 2 have all regions at a temperature of 293 K.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "reference k-inf, Case 1, cylindrical cell (JEF-2.2 data)",
+      "value": "MCNP-4A (Petten) 1.38774 +/- 0.00040; MCNP-4B (Cadarache) 1.38731 +/- 0.00007; TRIPOLI-4 (Saclay) 1.38805 +/- 0.00046",
+      "unit": "-",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Table 1(a) (p. 15); quote from Introduction (p. 7)",
+      "quote": "A feature of the pin cells is the large value of k∞, about 1.4 for the UOX pin cell (at room temperature)",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "reference k-inf, Case 1, square cell (pitch 1.2 cm, reflective)",
+      "value": "MCNP-4B (Cadarache) 1.38979 +/- 0.00007; MCNP-4A (Petten) 1.39011 +/- 0.00040; MCNP-4A (Stuttgart) 1.38994 +/- 0.00060; MONK-7 1.38910 +/- 0.00010; TRIPOLI-4 (Saclay) 1.38997 +/- 0.00027. Square (reflected) minus cylinder (white boundary): +237 +/- 56 (MCNP-4A Petten), +248 +/- 10 (MCNP-4B), +192 +/- 53 (TRIPOLI) x 1e-5, mainly from about 1.4% less U-238 resonance capture in the square cell",
+      "unit": "-",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Table 1(b) and the square-minus-cylinder table (p. 16); boundary condition and explanation in text (pp. 9, 11)",
+      "quote": "MCNP-4B (Cadarache)* 1.38979 (±0.00007)",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: JEFF Report 15 UOX (cold, unborated)",
+      "quantity": "k-inf for Cases 2-4 (cylinder, MCNP-4A Petten, +/-0.00040)",
+      "value": "Case 2 (293 K, 0.7 x water): 1.33452; Case 3: 1.30309; Case 4 (550 K): 1.31492",
+      "unit": "-",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Table 1(a) (p. 15)",
+      "quote": "MCNP-4A (Petten)* 1.38774 1.33452 1.30309 1.31492",
+      "confidence": "high"
+    },
+    {
+      "topic": "Under-moderation evidence (JEFF Report 15)",
+      "quantity": "k-inf change from a 30% water-density reduction at 293 K (Case 1 minus Case 2, Vm/Vf 1.60)",
+      "value": "dk-inf = 0.05322 +/- 0.00060 (MCNP-4A Petten) and 0.05220 +/- 0.00100 (TRIPOLI-4): k-inf falls when moderator is removed, i.e. the lattice is under-moderated",
+      "unit": "dk-inf (Table 2 lists it in units of 1e-5)",
+      "source": "JEFF Report 15 (NEA 1999)",
+      "locator": "Table 2 'Differences between the k∞ values of the different cases, in units of 10-5' (p. 17), column 'Cases 1-2, Change in H2O density'",
+      "quote": "MCNP (Petten) 5 322 1 960 1 183 3 143 8 465",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: VERA Problem 1 (HZP, borated)",
+      "quantity": "specification",
+      "value": "single 17x17 pin (Table 1 radii), reflective on all sides; UO2 10.257 g/cc, 3.1 wt% (U-234 0.0263%, U-236 0.0143%); He gap; 1300 ppm boron; 1A: 565 K isothermal, 0.743 g/cc; 1B: 600 K, 0.661 g/cc; 1C/1D: fuel 900/1200 K; 1E: IFBA",
+      "unit": "-",
+      "source": "VERA spec Rev. 4 (CASL-U-2012-0131-004), https://corephysics.com/docs/CASL-U-2012-0131-004.pdf",
+      "locator": "Problem #1, Tables P1-1 to P1-3 (pp. 20-22)",
+      "quote": "Reflective boundary conditions are applied on all sides.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: VERA Problem 1 (HZP, borated)",
+      "quantity": "number densities (atoms/b-cm)",
+      "value": "fuel: U-234 6.11864e-6, U-235 7.18132e-4, U-236 3.29861e-6, U-238 2.21546e-2, O-16 4.57642e-2; moderator 1A: H 4.96224e-2, O 2.48112e-2, B-10 1.07070e-5, B-11 4.30971e-5; moderator 1B-1D: H 4.41459e-2, O 2.20729e-2, B-10 9.52537e-6, B-11 3.83408e-5; He 2.68714e-5 (moderator B densities imply 1300 ppm; derived check)",
+      "unit": "1/(b cm)",
+      "source": "VERA spec Rev. 4",
+      "locator": "Table P1-4 (p. 23)",
+      "quote": "(1A,1E) 1001 4.96224E-02",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: VERA Problem 1 (HZP, borated)",
+      "quantity": "reference k-inf (KENO-VI CE, ENDF/B-VII.0)",
+      "value": "1A 1.187038 +/- 0.000054; 1B 1.182149 +/- 0.000068; 1C 1.171722 +/- 0.000072; 1D 1.162603 +/- 0.000071; 1E 0.771691 +/- 0.000076",
+      "unit": "-",
+      "source": "VERA spec Rev. 4",
+      "locator": "Table P1-5 (p. 23)",
+      "quote": "1A None 565 K 565 K 0.743 g/cc 1.187038 ± 0.000054",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: VERA Problem 1 (HZP, borated)",
+      "quantity": "earlier-revision values (for awareness)",
+      "value": "Rev. 2: 1A 1.187820 +/- 0.000071, 1B 1.182935 +/- 0.000071 (ENDF/B-VII.0); ENDF/B-VI.8: 1A 1.183262 +/- 0.000106",
+      "unit": "-",
+      "source": "Godfrey, VERA spec Rev. 2, CASL-U-2013-0281-000 (29 Mar 2013), OSTI 3015560, https://www.osti.gov/servlets/purl/3015560",
+      "locator": "Table P1-5 (p. 21); Appendix A (p. 78)",
+      "quote": "1A 565 K 565 K 0.743 g/cc 1.187820 ± 0.000071",
+      "confidence": "high"
+    },
+    {
+      "topic": "Lattice benchmark: VERA Problem 2A (2D assembly, HZP, borated)",
+      "quantity": "reference k-inf, 17x17 assembly, no poisons, 565 K, 1300 ppm",
+      "value": "1.182175 +/- 0.000017 (2B at 600 K: 1.183360 +/- 0.000024)",
+      "unit": "-",
+      "source": "VERA spec Rev. 4",
+      "locator": "Table P2-5 (p. 30)",
+      "quote": "2A No Poisons 565 K 0.743 g/cc 1.182175 ± 0.000017",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: Mosteller Doppler-defect (HZP 600 K, borated)",
+      "quantity": "specification (conditions)",
+      "value": "infinite array of identical pin cells; HZP: fuel, clad, moderator all at 600 K; HFP: fuel 900 K, rest 600 K; 1400 ppm boron in all cases; UO2 0.711, 1.6, 2.4, 3.1, 3.9, 4.5, 5.0 wt% (also reactor-recycle MOX and weapons-grade MOX cells); MCNP5, 550 cycles x 10,000 (50 skipped)",
+      "unit": "-",
+      "source": "Mosteller, ENDF/B-V, ENDF/B-VI, and ENDF/B-VII.0 Results for the Doppler-Defect Benchmark, LA-UR-07-0922, M&C+SNA 2007, OSTI 986512, https://www.osti.gov/servlets/purl/986512 (spec itself: LA-UR-06-2968, not retrieved)",
+      "locator": "Sec. 1-2 (pp. 1-2)",
+      "quote": "At HZP everything - fuel, cladding, and borated moderator - is at a uniform 600 K. At HFP, the fuel is at 900 K, while everything else still is at 600 K. The soluble boron concentration in the moderator is 1400 ppm for all cases.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: Mosteller Doppler-defect (HZP 600 K, borated)",
+      "quantity": "k-inf at HZP (MCNP5, ENDF/B-VII.0)",
+      "value": "0.711%: 0.66661 +/- 0.00019; 1.6%: 0.96176 +/- 0.00027; 2.4%: 1.09955 +/- 0.00027; 3.1%: 1.17741 +/- 0.00029; 3.9%: 1.24054 +/- 0.00032; 4.5%: 1.27621 +/- 0.00028; 5.0%: 1.30027 +/- 0.00029",
+      "unit": "-",
+      "source": "Mosteller 2007 (LA-UR-07-0922), OSTI 986512",
+      "locator": "Table II (p. 3)",
+      "quote": "3.1 1.16794 +/- 0.00028 1.17741 +/- 0.00029 -2.30 +/- 0.10",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: Mosteller Doppler-defect (HZP 600 K, borated)",
+      "quantity": "k-inf at HFP and Doppler coefficient (ENDF/B-VII.0)",
+      "value": "HFP: 0.66108, 0.95411, 1.09077, 1.16794, 1.23048, 1.26598, 1.28959 (same enrichment order, about +/-0.0003); DC = -4.18 (0.711%) to -2.12 (5.0%) pcm/K; 3.1%: -2.30 +/- 0.10 pcm/K",
+      "unit": "-; pcm/K",
+      "source": "Mosteller 2007 (LA-UR-07-0922), OSTI 986512",
+      "locator": "Table II (p. 3)",
+      "quote": "The Doppler coefficient becomes less negative with increasing enrichment",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: Mosteller Doppler-defect (HZP 600 K, borated)",
+      "quantity": "geometry and densities as transcribed in an OpenMC model of LA-UR-06-2968",
+      "value": "600 K: fuel r 0.39398, clad 0.40226/0.45972, pitch 1.26678 cm; 300 K: 0.39306, 0.40077/0.45802, 1.26209 cm; water 600 K: H 4.42326e-2, O 2.21163e-2, B-10 1.02133e-5, B-11 4.11098e-5; Zr clad 4.21838e-2; UO2 3.1% (600 K): O 4.61297e-2, U-234 5.81576e-6, U-235 7.23867e-4, U-238 2.23352e-2 atoms/b-cm; the water B densities imply about 1390 ppm (derived) vs the 1400 ppm specified",
+      "unit": "cm; 1/(b cm)",
+      "source": "mit-crpg/benchmarks (GitHub), doppler-defect/make_inputs.py, an OpenMC model headed 'PHYSICAL DATA FOR MOSTELLER DOPPLER BENCHMARK', https://github.com/mit-crpg/benchmarks/blob/master/doppler-defect/make_inputs.py (the specification itself, Mosteller LA-UR-06-2968 = Ref. 1 of LA-UR-07-0922, was not retrieved)",
+      "locator": "dictionaries fuel_or, clad_ir, clad_or, pitch, clad_density, water_comp, composition (600 K)",
+      "quote": "pitch = {300: 1.26209, 600: 1.26678, 900: 1.26678}",
+      "confidence": "medium"
+    },
+    {
+      "topic": "Pin-cell benchmark: OECD/NEA UAM Exercise I-1 TMI-1 PWR (unborated)",
+      "quantity": "specification",
+      "value": "square pitch 14.427 mm; pellet D 9.391 mm; UO2 10.283 g/cc, 4.85 w/o (U-234 0.0054 wt%); clad OD 10.928 mm, 0.673 mm Zircaloy-4 (6.55 g/cc); He gap; HZP: 551 K all, water 766 kg/m3; HFP: fuel 900, clad 600, water 562 K, 748.4 kg/m3; no boron specified. Boundary conditions: square cell reflective on all faces; cylindrical cell white at the outer boundary",
+      "unit": "mm; g/cm3; K",
+      "source": "Ivanov et al., Benchmarks for UAM for the Design, Operation and Safety Analysis of LWRs, Vol. I, NEA/NSC/DOC(2013)7, https://www.oecd-nea.org/upload/docs/application/pdf/2020-01/nsc-doc2013-7.pdf",
+      "locator": "Exercise I-1, Fig. 4 (p. 33); boundary conditions p. 32",
+      "quote": "Unit cell pitch, [mm] 14.427 ... Fuel enrichment, w/o 4.85",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: OECD/NEA UAM Exercise I-1 TMI-1 PWR (unborated)",
+      "quantity": "k-inf (mean of participant results; not a single reference)",
+      "value": "HZP: 1.430 (mean of 23 sets of results; nominal values span about 1 200 pcm; nuclear-data RSD 0.529%); HFP: 1.413 (RSD 0.545%)",
+      "unit": "-",
+      "source": "OECD/NEA, Benchmark for UAM ... Vol. I Neutronics Phase (Phase I), NEA/NSC/R(2021)5 (Apr 2023), https://www.oecd-nea.org/upload/docs/application/pdf/2023-05/nea_nsc_r_2021_5.pdf",
+      "locator": "Sec. 3.1.1 text (p. 20); Table B.1 (p. 91)",
+      "quote": "The averaged nominal value and relative standard deviation (RSD), or Δk/k, of all predicted k-inf values are 1.430 and 0.529%",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: UAM KRITZ-2 pin cells (cold, unborated)",
+      "quantity": "specification (cold state)",
+      "value": "UO2 1.86 w/o, 10.145 g/cc, pellet D 10.58 mm; clad Zircaloy-2 OD 12.25 mm, 0.74 mm, 6.506 g/cc; square pitch 14.85 mm (KRITZ-2:1, 19.7 C) or 16.35 mm (KRITZ-2:13, 22.1 C); hot states 248.5 C / 243.0 C with expanded dimensions; modelled without boron",
+      "unit": "mm; g/cm3; C",
+      "source": "NEA/NSC/DOC(2013)7 (UAM Vol. I)",
+      "locator": "Tables 10-12 (p. 35); no-boron instruction on p. 34",
+      "quote": "For this exercise, the pin-cell should be modelled with no boron present.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmark: UAM KRITZ-2 pin cells (cold, unborated)",
+      "quantity": "k-inf (mean of 'a set of eight results')",
+      "value": "KRITZ-2:1 (Vm/Vf 1.17): cold 1.239 (RSD 0.61%), hot 1.193 (0.66%); KRITZ-2:13 (Vm/Vf 1.70): cold 1.270 (0.57%), hot 1.242 (0.59%)",
+      "unit": "-",
+      "source": "NEA/NSC/R(2021)5 (UAM Phase I results)",
+      "locator": "Sec. 4.1 (pp. 70-71); Table B.1 (p. 91)",
+      "quote": "For KRITZ-2:1 at cold conditions, the mean is 1.239 with an RSD of 0.61%.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Pin-cell benchmarks: OECD/NEA UAM Phase I summary",
+      "quantity": "multi-code mean k-inf by exercise (all covariance libraries)",
+      "value": "PWR TMI-1: HZP 1.430, HFP 1.413; BWR PB-2: HZP 1.345, HFP 1.232 (40% void); VVER Kozloduy-6: HZP 1.349, HFP 1.332; KRITZ-2:1 cold 1.239, hot 1.193; KRITZ-2:13 cold 1.270, hot 1.242 (nuclear-data RSD about 0.5-0.7% each)",
+      "unit": "-",
+      "source": "OECD/NEA, NEA/NSC/R(2021)5 (2023), https://www.oecd-nea.org/upload/docs/application/pdf/2023-05/nea_nsc_r_2021_5.pdf",
+      "locator": "Annex B, Table B.1 'Results for k-inf in I-1 exercises' (p. 91), column 'Total'",
+      "quote": "PWR HZP 1.431 0.512% 1.428 0.474% 1.431 0.544% 1.432 0.502% 1.431 0.614% 1.430 0.529%",
+      "confidence": "high"
+    },
+    {
+      "topic": "Under-moderation evidence (KRITZ-2)",
+      "quantity": "effect of larger pitch on cold k-inf (1.86 w/o)",
+      "value": "pitch 1.485 to 1.635 cm (Vm/Vf 1.17 to 1.70) raises the mean cold k-inf from 1.239 to 1.270 (dk about +0.031)",
+      "unit": "-",
+      "source": "NEA/NSC/R(2021)5",
+      "locator": "Sec. 4.1 (p. 71)",
+      "quote": "The KRITZ-2:13 experiment has a larger pitch than KRITZ-2:1 and thus more moderation. This leads to larger predicted k-inf mean values",
+      "confidence": "high"
+    },
+    {
+      "topic": "Reference PWR pin cell (MIT, hot, 4.95 w/o)",
+      "quantity": "k-inf and six-factor breakdown, fresh Westinghouse 17x17 solid pin (MCNP-4C)",
+      "value": "k-inf 1.397; eps 1.410, eta 1.910, f 0.9576, p 0.5417; FTC -3.60 pcm/K; MTC -86.3 pcm/K (poison-free); fuel 600/900 K, moderator 583.1/600 K",
+      "unit": "-; pcm/K",
+      "source": "Kazimi, Hejzlar et al., High Performance Fuel Design for Next Generation PWRs: Final Report, MIT-NFC-PR-082 (Jan 2006), OSTI 876439, https://digital.library.unt.edu/ark:/67531/metadc880077/m2/1/high_res_d/876439.pdf",
+      "locator": "Sec. 9.2.1, Table 9.3 Case 0 (p. 137)",
+      "quote": "Note that this calculation is for the fresh fuel (4.95 w/o enrichment UO2).",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "density of H2O at 20 C and 25 C, 0.101325 MPa",
+      "value": "0.998207 (20 C); 0.997048 (25 C)",
+      "unit": "g/cm3",
+      "source": "NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems (Lemmon, McLinden, Friend); EOS: Wagner & Pruss, J. Phys. Chem. Ref. Data 31, 387 (2002); query https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoBar&Digits=6&P=0.101325&THigh=27&TLow=17&TInc=1&RefState=DEF&TUnit=C&PUnit=MPa&DUnit=g%2Fml&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm",
+      "locator": "isobaric table, 0.101325 MPa",
+      "quote": "20.0000 0.101325 0.998207",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "H2O number densities at 20 C, 1 atm",
+      "value": "N_H2O = 3.3368e22 /cm3 = 0.033368 /(b cm); N_H = 0.066736; N_O = 0.033368 (M_H2O = 18.01528 g/mol, N_A = 6.02214076e23)",
+      "unit": "1/(b cm)",
+      "source": "Derived (this work) from NIST density; script /home/noah/Downloads/Computational-Physics/Project5/Claude/data/scripts/lwr_derived.py",
+      "locator": "N = rho N_A / M",
+      "quote": "",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "density at 15.5132 MPa (2250 psia) vs temperature",
+      "value": "279 C: 0.766046; 290 C: 0.746230; 292 C: 0.742432; 565 K: 0.742719; 300 C: 0.726539; 585 K: 0.700484; 310 C: 0.704786; 315 C: 0.692924; 320 C: 0.680240; 325 C: 0.666551; 600 K: 0.661183; 330 C: 0.651596; T_sat 344.858 C (saturated liquid 0.594134)",
+      "unit": "g/cm3",
+      "source": "NIST Chemistry WebBook SRD 69 (IAPWS-95); queries https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoBar&Digits=6&P=15.5132&THigh=345&TLow=270&TInc=1&RefState=DEF&TUnit=C&PUnit=MPa&DUnit=g%2Fml&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm (and the same in K, 550-620 K)",
+      "locator": "isobaric tables at P = 15.5132 MPa",
+      "quote": "565.000 15.5132 0.742719 ... liquid",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "H2O number density at PWR conditions (2250 psia)",
+      "value": "565 K: N_H2O 0.024828, N_H 0.049655; 585 K: 0.023416 / 0.046832; 300 C: 0.024287 / 0.048573; 310 C: 0.023560 / 0.047119; 600 K: 0.022102 / 0.044204",
+      "unit": "1/(b cm)",
+      "source": "Derived (this work) from NIST densities; lwr_derived.py",
+      "locator": "N = rho N_A / M",
+      "quote": "",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "pressure sensitivity near 15.5 MPa",
+      "value": "310 C: 0.704756 g/cc at 15.5000 MPa vs 0.704786 at 15.5132 MPa (about 0.004%)",
+      "unit": "g/cm3",
+      "source": "NIST Chemistry WebBook SRD 69",
+      "locator": "isobaric table at 15.5 MPa",
+      "quote": "310.000 15.5000 0.704756",
+      "confidence": "high"
+    },
+    {
+      "topic": "Water properties (NIST WebBook, IAPWS-95)",
+      "quantity": "stated uncertainty of the IAPWS-95 density",
+      "value": "0.0001% at 1 atm liquid; 0.001% for liquid to 10 MPa and 423 K; generally < 0.1% at higher T/P",
+      "unit": "%",
+      "source": "NIST Chemistry WebBook fluid page, References and Notes (water)",
+      "locator": "Equation of state notes",
+      "quote": "The uncertainty in density of the equation of state is 0.0001% at 1 atm in the liquid phase, and 0.001% at other liquid states at pressures up to 10 MPa and temperatures to 423 K.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Why LWRs are under-moderated (DOE handbook)",
+      "quantity": "definition of under/over-moderated (k vs Nm/Nu)",
+      "value": "optimum Nm/Nu exists; below it, k falls from resonance absorption (under-moderated); above it, k falls from lower thermal utilization (over-moderated)",
+      "unit": "-",
+      "source": "DOE Fundamentals Handbook: Nuclear Physics and Reactor Theory, Vol. 2, DOE-HDBK-1019/2-93 (Jan 1993), OSTI 10144945, https://www.osti.gov/servlets/purl/10144945",
+      "locator": "Module NP-03, Reactivity Coefficients, Fig. 2 'Effects of Over and Under Moderation on keff' (p. 25)",
+      "quote": "If the ratio is above this point, the core is said to be over moderated, and if the ratio is below this point, the core is said to be under moderated.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Why LWRs are under-moderated (DOE handbook)",
+      "quantity": "design practice and reason",
+      "value": "water-moderated reactors are deliberately designed under-moderated so that heating (water expansion) adds negative reactivity",
+      "unit": "-",
+      "source": "DOE-HDBK-1019/2-93, OSTI 10144945",
+      "locator": "NP-03 p. 25",
+      "quote": "In practice, water-moderated reactors are designed with a moderator-to-fuel ratio so that the reactor is operated in an under moderated condition.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Why LWRs are under-moderated (DOE handbook)",
+      "quantity": "why over-moderation is unsafe",
+      "value": "in an over-moderated core, heating expands the water, lowers Nm/Nu and adds positive reactivity (unstable); in an under-moderated core the same heating adds negative reactivity",
+      "unit": "-",
+      "source": "DOE-HDBK-1019/2-93, OSTI 10144945, https://www.osti.gov/servlets/purl/10144945",
+      "locator": "Module 3 (NP-03) 'Reactivity Coefficients', p. 25",
+      "quote": "This decrease in Nm/Nu would be a positive reactivity addition, increasing k∞ and further raising power and temperature in a dangerous cycle. If the reactor is under moderated, the same increase in temperature results in the addition of negative reactivity, and the reactor becomes more self-regulating.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Why LWRs are under-moderated (DOE handbook)",
+      "quantity": "sign of MTC vs moderation",
+      "value": "under-moderated gives negative MTC; over-moderated gives positive MTC",
+      "unit": "-",
+      "source": "DOE-HDBK-1019/2-93, OSTI 10144945",
+      "locator": "NP-03 'Moderator Temperature Coefficient' (p. 26)",
+      "quote": "If a reactor is under moderated, it will have a negative moderator temperature coefficient. If a reactor is over moderated, it will have a positive moderator temperature coefficient.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Why LWRs are under-moderated (DOE handbook)",
+      "quantity": "void and pressure coefficients in an under-moderated core",
+      "value": "voids (or lower pressure) reduce Nm/Nu and add negative reactivity",
+      "unit": "-",
+      "source": "DOE-HDBK-1019/2-93, OSTI 10144945",
+      "locator": "NP-03 'Pressure Coefficient', 'Void Coefficient' (p. 27)",
+      "quote": "This displacement reduces the moderator-to-fuel ratio, and in an under moderated core, results in a negative reactivity addition, thereby limiting reactor power rise.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Effect of soluble boron (DOE handbook)",
+      "quantity": "chemical shim makes the MTC less negative; caps boron concentration",
+      "value": "qualitative",
+      "unit": "-",
+      "source": "DOE-HDBK-1019/2-93, OSTI 10144945",
+      "locator": "NP-03 'Neutron Poisons', Soluble Poisons (p. 31)",
+      "quote": "This property of chemical shim limits the allowable boron concentration because any greater concentration makes the moderator temperature coefficient of reactivity positive.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Regulatory requirement for negative feedback (US)",
+      "quantity": "General Design Criterion 11, Reactor inherent protection",
+      "value": "prompt inherent feedback must compensate a rapid reactivity increase in the power operating range",
+      "unit": "-",
+      "source": "10 CFR Part 50, Appendix A (CFR 2025 ed., govinfo), https://www.govinfo.gov/content/pkg/CFR-2025-title10-vol1/xml/CFR-2025-title10-vol1-part50-appA.xml",
+      "locator": "Criterion 11",
+      "quote": "The reactor core and associated coolant systems shall be designed so that in the power operating range the net effect of the prompt inherent nuclear feedback characteristics tends to compensate for a rapid increase in reactivity.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Regulatory requirement for negative feedback (UK, AP1000)",
+      "quantity": "MTC requirement at HZP; burnable absorbers limit boron to keep feedback negative",
+      "value": "ONR cites 'the requirement that the Moderator Temperature Coefficient is negative for all possible hot zero power conditions' (to be captured in the core-design checklist); fixed burnable absorbers limit soluble boron to keep coolant-density feedback negative",
+      "unit": "-",
+      "source": "ONR-GDA-AR-11-005 (2011), https://www.onr.org.uk/media/u4lfr3hq/ap1000-fcd-onr-gda-ar-11-005-r-rev-0.pdf",
+      "locator": "para 48 (p. 7); para 94 (p. 13)",
+      "quote": "They limit the amount of soluble boron required and thereby maintain the desired negative feedback in response to changes in coolant density.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (Nguyen et al. 2021)",
+      "quantity": "actual hydrogen-to-uranium ratio of a typical 17x17 assembly (HFP)",
+      "value": "HTU about 4.1 (pin pitch 1.2623 cm, pellet r 0.40958 cm, clad 0.41873/0.47600 cm, 5 w/o, coolant 575 K, 0.72266 g/cc; APR1400 similar)",
+      "unit": "H/U atom ratio",
+      "source": "Nguyen, Jang, Kim, Truly-optimized PWR lattice for innovative soluble-boron-free small modular reactor, Sci. Rep. 11, 12891 (2021), doi:10.1038/s41598-021-92350-5",
+      "locator": "p. 2 text; Table 1 (p. 3)",
+      "quote": "It should be noted that the HTU ratio is about 4.1.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (Nguyen et al. 2021)",
+      "quantity": "optimum HTU for maximum k-inf (2D infinite FA, HFP, Serpent 2, ENDF/B-VII.1)",
+      "value": "about 9.0 for 5.0 w/o",
+      "unit": "H/U atom ratio",
+      "source": "Nguyen et al., Sci. Rep. 11, 12891 (2021)",
+      "locator": "Fig. 2 and text (p. 3)",
+      "quote": "For the 5.0 w/o case, the optimal HTU ratio is about 9.0.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (Nguyen et al. 2021)",
+      "quantity": "reason commercial PWR lattices are under-moderated",
+      "value": "to keep the MTC negative at HZP-BOC with high soluble boron",
+      "unit": "-",
+      "source": "Nguyen et al., Sci. Rep. 11, 12891 (2021)",
+      "locator": "p. 3",
+      "quote": "In the commercial PWRs, the fuel lattice is quite under-moderated mainly due to potentially positive MTC at hot-zero-power (HZP)-BOC condition requiring a high boron concentration",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (Nguyen et al. 2021)",
+      "quantity": "HTU vs pin pitch for the standard rod (SBF core study)",
+      "value": "HTU 4.1 / 4.6 / 5.7 / 7.0 at pitch 1.26 / 1.30 / 1.40 / 1.50 cm (FA pitch 21.60 to 25.64 cm); discharge burnup 46.4 / 47.5 / 47.7 / 46.3 GWd/tU",
+      "unit": "-; cm; GWd/tU",
+      "source": "Nguyen et al., Sci. Rep. 11, 12891 (2021)",
+      "locator": "Table 2 (p. 4)",
+      "quote": "Table 2. Cycle length and discharge burnup for various HTU ratios.",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (derived)",
+      "quantity": "actual moderator-to-fuel volume ratio Vm/Vf (water area / fuel area)",
+      "value": "VERA 17x17 pin 1.667; VERA assembly average (incl. GT/IT water and gap) 1.950; W17x17 STD (ORNL) pin 1.664; BEAVRS 0.360-in pin 1.926; Nguyen FA 1.977; JEFF-15 cell 1.599; UAM TMI-1 pin 1.651; VVER-1000 hex cell 1.747; GE14-like in-channel cell 1.42; ATRIUM-10 in-channel cell 1.50 (BWR values exclude water rods/channel and bypass)",
+      "unit": "-",
+      "source": "Derived (this work) from the cited geometries; lwr_derived.py",
+      "locator": "-",
+      "quote": "",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (derived)",
+      "quantity": "Vm/Vf equivalent of Nguyen optimum HTU 9 (5 w/o, HFP water 0.72266 g/cc)",
+      "value": "about 4.3 (vs actual 1.98 on the same assembly basis), i.e. actual lattice at about 0.46 of the k-inf-optimal water volume",
+      "unit": "-",
+      "source": "Derived (this work): HTU = 2.080 x Vm/Vf for 10.412 g/cc UO2 and 0.72266 g/cc water; reproduces Nguyen HTU 4.11",
+      "locator": "-",
+      "quote": "",
+      "confidence": "medium"
+    },
+    {
+      "topic": "Optimum vs actual moderation (derived)",
+      "quantity": "H/U and H2O/U ratios of the 17x17 lattice",
+      "value": "VERA pin: H/U 3.62 at HZP (0.7427 g/cc), 4.86 cold (20 C); H2O/U molecular ratio cold 2.43 (VERA, 0.374-in rod) and 2.80 (BEAVRS, 0.360-in rod); assembly-average H/U 4.23 (HZP), 5.69 (cold)",
+      "unit": "atom/molecular ratio",
+      "source": "Derived (this work); lwr_derived.py",
+      "locator": "-",
+      "quote": "",
+      "confidence": "high"
+    },
+    {
+      "topic": "Optimum vs actual moderation (context, high enrichment)",
+      "quantity": "k-inf optimum H/HM for 15% enriched UO2 marine SMR lattice (H2O)",
+      "value": "k-inf peaks near H/HM about 15; reference lattice H/HM 3.99 (optimum shifts to higher H/U as enrichment rises)",
+      "unit": "H/HM",
+      "source": "Alam, Goodwin, Parks, Parametric neutronics analyses of lattice geometry and coolant candidates for a soluble-boron-free civil marine SMR core using micro-heterogeneous duplex fuel (preprint submitted to Annals of Nuclear Energy, Dec 2018), https://api.repository.cam.ac.uk/server/api/core/bitstreams/2a90a869-fdbc-44a4-b999-00dba3691d92/content",
+      "locator": "Sec. 3, Fig. 5 (lines 225-232)",
+      "quote": "our reference marine PWR lattice has H/HM and DH/HM values of 3.99 and 5.0, respectively and therefore is not optimal if trying to maximize BOL k∞",
+      "confidence": "medium"
+    },
+    {
+      "topic": "Under-moderation: textbook references (locators NOT verified)",
+      "quantity": "standard textbook treatments of k-inf vs moderator-to-fuel ratio, MTC and chemical shim",
+      "value": "Lamarsh & Baratta, Introduction to Nuclear Engineering, 3rd ed. (Prentice Hall, 2001), Ch. 7 (reactor control: chemical shim, temperature coefficients); Duderstadt & Hamilton, Nuclear Reactor Analysis (Wiley, 1976); Stacey, Nuclear Reactor Physics, 2nd ed. (Wiley-VCH, 2007), Ch. 5 (reactivity feedback)",
+      "unit": "-",
+      "source": "textbooks (no online access in this session)",
+      "locator": "chapter/page not verified; check library copies",
+      "quote": "",
+      "confidence": "low"
+    },
+    {
+      "topic": "Under-moderation: NRC training manual (NOT fetched)",
+      "quantity": "NRC Westinghouse Technology Systems Manual, Sec. 2.1 Reactor Physics Review",
+      "value": "expected to cover MTC, boron and under-moderation; not read",
+      "unit": "-",
+      "source": "USNRC, Westinghouse Technology Systems Manual Sec. 2.1 (ADAMS ML11223A207), https://www.nrc.gov/docs/ml1122/ml11223a207.pdf",
+      "locator": "not fetched (nrc.gov HTTP 403 to automated clients)",
+      "quote": "",
+      "confidence": "low"
+    },
+    {
+      "topic": "BWR lattice (GE14-like 10x10, VERA BWR progression problems)",
+      "quantity": "pin pitch; pellet r; clad IR/OR; channel; water rods; assembly pitch; conditions",
+      "value": "pitch 1.3 cm; pellet r 0.438; clad 0.447/0.515 cm (OD 1.03 cm); channel box 0.1651 cm thick, corner radius 0.9652 cm; wide = narrow gap 0.7549 cm; two oversized water rods (Table I lists inner 1.170 / outer 1.1245 cm, apparently transposed); assembly pitch 15.24 cm; HFP: 600 K moderator, 900 K fuel, 1,040 psia; single-assembly voids 0, 40, 80%",
+      "unit": "cm",
+      "source": "Lawing, Palmtag, Asgari, VERA BWR Progression Problems, PHYSOR 2022, doi:10.13182/PHYSOR22-37713, OSTI 1890346, https://www.osti.gov/servlets/purl/1890346",
+      "locator": "Sec. 2.1, Table I (columns PB6, GE-9, GE-14, PLR) and text (pp. 2-3)",
+      "quote": "The assembly pitch is consistent across all problems at 15.24 cm",
+      "confidence": "high"
+    },
+    {
+      "topic": "BWR lattice (GE-9 and Peach Bottom 8x8)",
+      "quantity": "pin pitch; clad OR; pellet r; channel thickness",
+      "value": "both 8x8-type: pitch 1.6256 cm; clad OR 0.61341 cm (OD 1.2268 cm); pellet r 0.53213 (GE-9) / 0.5207 (PB type 6) cm; channel 0.2032 / 0.254 cm; water rod r 1.600/1.620 (GE-9, one large rod) and 0.67437/0.75057 cm (PB6)",
+      "unit": "cm",
+      "source": "Lawing et al., PHYSOR 2022, OSTI 1890346",
+      "locator": "Table I",
+      "quote": "Pin Pitch (cm) 1.6256 1.6256 1.3 1.3",
+      "confidence": "high"
+    },
+    {
+      "topic": "BWR lattice (ATRIUM 10)",
+      "quantity": "fuel r; clad IR/OR; pitch; channel; water channel; density",
+      "value": "0.433; 0.442/0.503 (OD 1.006 cm); 1.295 cm; fuel channel inner width 13.406 cm, 0.254 cm thick; central square water channel (3x3 positions) inner width 3.355 cm, 0.072 cm wall; 10x10 minus 9 = 91 rods; UO2 10.55 g/cc (96% TD); Zircaloy-2",
+      "unit": "cm; g/cm3",
+      "source": "Shaw & Clarity, ORNL/TM-2021/2330 (Feb 2022), https://info.ornl.gov/sites/publications/Files/Pub170807.pdf",
+      "locator": "Sec. 2.3.2 (p. 6), body Table 5 'ATRIUM 10 fuel specification' and Table 6 'BWR NFV geometric parameters' (numbered Tables 3 and 4 in the List of Tables)",
+      "quote": "a 10 × 10 array of fuel rods with nine empty spaces for a Zirc-2 central water channel",
+      "confidence": "high"
+    },
+    {
+      "topic": "BWR lattice (UAM PB-2, GE 7x7)",
+      "quantity": "unit-cell specification",
+      "value": "pitch 18.75 mm; pellet D 12.1158 mm; 10.42 g/cc; 2.93 w/o; clad OD 14.3002 mm, 0.9398 mm Zircaloy-2 (6.55 g/cc); HZP 552.833 K, 753.978 kg/m3; HFP fuel 900 K, clad 600 K, coolant 557 K, 40% void, 460.72 kg/m3",
+      "unit": "mm; g/cm3",
+      "source": "NEA/NSC/DOC(2013)7 (UAM Vol. I)",
+      "locator": "Fig. 3 (p. 32)",
+      "quote": "Unit cell pitch, [mm] 18.75",
+      "confidence": "high"
+    },
+    {
+      "topic": "VVER-1000 lattice (UAM Kozloduy-6)",
+      "quantity": "unit cell",
+      "value": "triangular pitch 12.75 mm; pellet D 7.56 mm with 1.4 mm central hole; UO2 10.4 g/cc, 3.3 w/o; clad OD 9.1 mm, 0.69 mm Zr+1%Nb; HZP 552.15 K, 767 kg/m3; HFP 560 K, 752.5 kg/m3",
+      "unit": "mm; g/cm3",
+      "source": "NEA/NSC/DOC(2013)7 (UAM Vol. I)",
+      "locator": "Fig. 5 (p. 33)",
+      "quote": "Unit cell pitch, [mm] 12.75 ... Cladding outside diameter, [mm] 9.1",
+      "confidence": "high"
+    },
+    {
+      "topic": "VVER-1000 lattice (UAM Kozloduy-6)",
+      "quantity": "assembly",
+      "value": "312 fuel rods (78 at 3.0 w/o + 234 at 3.3 w/o), 18 guide tubes (OD 12.6 / ID 11.0 mm), 1 central water tube (OD 11.2 / ID 9.6 mm)",
+      "unit": "count; mm",
+      "source": "NEA/NSC/DOC(2013)7 (UAM Vol. I)",
+      "locator": "Fig. 10 (p. 46)",
+      "quote": "Number of fuel rods 312 ... Number of guide tubes 18",
+      "confidence": "high"
+    },
+    {
+      "topic": "PWR B&W 15x15 lattice (UAM TMI-1)",
+      "quantity": "assembly",
+      "value": "15x15, 208 rods, 16 guide tubes, 1 instrument tube; pitch 14.427 mm; rod OD 10.922 mm; assembly pitch 218.110 mm",
+      "unit": "mm",
+      "source": "NEA/NSC/DOC(2013)7 (UAM Vol. I)",
+      "locator": "Fig. 9 (p. 45)",
+      "quote": "Number of fuel rods per FA 208",
+      "confidence": "high"
+    },
+    {
+      "topic": "CANDU 6 lattice",
+      "quantity": "lattice pitch; bundle length; bundles per channel; fuel; moderator",
+      "value": "28.575 cm square pitch; 49.53 cm; 12; 37-element natural-UO2 bundle; D2O moderator at least 99.75 wt% D2O; Zr-2.5%Nb pressure tubes; D2O coolant",
+      "unit": "cm",
+      "source": "Rouben (AECL), CANDU Fuel-Management Course, CANTEACH, https://canteach.candu.org/Content%20Library/20031101.pdf",
+      "locator": "Sec. 1.1-1.5 (pp. 1-3)",
+      "quote": "fuel channels set on a square lattice of lattice pitch equal to 28.575 cm.",
+      "confidence": "high"
+    },
+    {
+      "topic": "CANDU 6 lattice",
+      "quantity": "fresh natural-uranium lattice k-inf",
+      "value": "about 1.08 (about 80 mk supercritical), plutonium peak near 0.4-0.5 n/kb",
+      "unit": "-",
+      "source": "Rouben (AECL), CANDU Fuel-Management Course",
+      "locator": "Sec. 5.4, Fig. 5.2 (p. 22)",
+      "quote": "the lattice is ~ 80 milli-k supercritical for fresh fuel",
+      "confidence": "high"
+    }
+  ],
+  "bibtex": "@techreport{Horelik2018BEAVRS,\n  author = {Horelik, Nicholas and Herman, Bryan and Forget, Benoit and Smith, Kord},\n  title = {{BEAVRS}: Benchmark for Evaluation and Validation of Reactor Simulations, rev. 2.0.2},\n  institution = {MIT Computational Reactor Physics Group},\n  year = {2018},\n  url = {https://crpg.mit.edu/wp-content/uploads/2024/07/BEAVRS_2.0.2_spec.pdf}\n}\n@inproceedings{Horelik2013BEAVRS,\n  author = {Horelik, N. and Herman, B. and Forget, B. and Smith, K.},\n  title = {Benchmark for Evaluation and Validation of Reactor Simulations ({BEAVRS}), v1.0.1},\n  booktitle = {Proc. Int. Conf. Mathematics and Computational Methods Applied to Nuclear Science and Engineering (M\\&C 2013)},\n  address = {Sun Valley, Idaho},\n  year = {2013}\n}\n@techreport{Godfrey2014VERA,\n  author = {Godfrey, Andrew T.},\n  title = {{VERA} Core Physics Benchmark Progression Problem Specifications, Revision 4},\n  institution = {Oak Ridge National Laboratory (CASL)},\n  number = {CASL-U-2012-0131-004},\n  year = {2014},\n  month = aug,\n  url = {https://corephysics.com/docs/CASL-U-2012-0131-004.pdf}\n}\n@techreport{Godfrey2013VERA,\n  author = {Godfrey, Andrew T.},\n  title = {{VERA} Core Physics Benchmark Progression Problem Specifications, Revision 2},\n  institution = {Oak Ridge National Laboratory (CASL)},\n  number = {CASL-U-2013-0281-000},\n  year = {2013},\n  month = mar,\n  note = {OSTI ID 3015560},\n  url = {https://www.osti.gov/servlets/purl/3015560}\n}\n@techreport{Shaw2022ORNL,\n  author = {Shaw, A. M. and Clarity, J. B.},\n  title = {Impacts of {LEU+} and {ATF} on Fresh Fuel Storage Criticality Safety},\n  institution = {Oak Ridge National Laboratory},\n  number = {ORNL/TM-2021/2330},\n  year = {2022},\n  month = feb,\n  url = {https://info.ornl.gov/sites/publications/Files/Pub170807.pdf}\n}\n@techreport{ONR2011AP1000,\n  author = {{Office for Nuclear Regulation}},\n  title = {Generic Design Assessment -- New Civil Reactor Build: Step 4 Fuel and Core Design Assessment of the Westinghouse {AP1000} Reactor},\n  institution = {ONR (UK)},\n  number = {ONR-GDA-AR-11-005, Revision 0},\n  year = {2011},\n  month = nov,\n  url = {https://www.onr.org.uk/media/u4lfr3hq/ap1000-fcd-onr-gda-ar-11-005-r-rev-0.pdf}\n}\n@techreport{HSE2008AP1000,\n  author = {{Health and Safety Executive}},\n  title = {Public Report on the Generic Design Assessment of New Nuclear Reactor Designs: Westinghouse Electric Company {LLC} {AP1000} Nuclear Reactor. Conclusions of the Fundamental Safety Overview of the {AP1000} Nuclear Reactor (Step 2 of the Generic Design Assessment Process)},\n  institution = {HSE (UK)},\n  year = {2008},\n  url = {https://www.onr.org.uk/media/documents/gda/reports/ap1000public.pdf}\n}\n@article{Franceschini2014NEI,\n  author = {Franceschini, Fausto and Oelrich, Jr., Bob and Gehin, Jess},\n  title = {Simulation of {AP1000} first core with {VERA}},\n  journal = {Nuclear Engineering International},\n  year = {2014},\n  month = may,\n  pages = {33--35},\n  url = {https://westinghousenuclear.com/media/3y3gcekh/simulation-of-ap1000-first-core-with-vera.pdf}\n}\n@misc{Westinghouse2011AP1000DCD,\n  author = {{Westinghouse Electric Company}},\n  title = {{AP1000} Design Control Document, Rev. 19, Tier 2, Chapter 4 Reactor, Section 4.1 Summary Description (Table 4.1-1)},\n  year = {2011},\n  note = {NRC ADAMS ML11171A443; not accessible to automated retrieval in this work},\n  url = {https://www.nrc.gov/docs/ML1117/ML11171A443.pdf}\n}\n@article{Motta2015Zr,\n  author = {Motta, Arthur T. and Couet, Adrien and Comstock, Robert J.},\n  title = {Corrosion of Zirconium Alloys Used for Nuclear Fuel Cladding},\n  journal = {Annual Review of Materials Research},\n  volume = {45},\n  pages = {311--343},\n  year = {2015},\n  doi = {10.1146/annurev-matsci-070214-020951}\n}\n@techreport{Rowlands1999JEFF15,\n  author = {Rowlands, J. and others},\n  title = {{LWR} Pin Cell Benchmark Intercomparisons},\n  institution = {OECD Nuclear Energy Agency},\n  type = {JEFF Report},\n  number = {15},\n  year = {1999},\n  month = sep,\n  url = {https://www.oecd-nea.org/science/docs/pubs/pin_cell.pdf}\n}\n@inproceedings{Mosteller2007Doppler,\n  author = {Mosteller, Russell D.},\n  title = {{ENDF/B-V}, {ENDF/B-VI}, and {ENDF/B-VII.0} Results for the {Doppler}-Defect Benchmark},\n  booktitle = {Joint Int. Topical Meeting on Mathematics \\& Computation and Supercomputing in Nuclear Applications (M\\&C + SNA 2007)},\n  address = {Monterey, CA},\n  publisher = {American Nuclear Society},\n  year = {2007},\n  note = {LA-UR-07-0922; OSTI ID 986512},\n  url = {https://www.osti.gov/servlets/purl/986512}\n}\n@techreport{Mosteller2006Spec,\n  author = {Mosteller, Russell D.},\n  title = {Computational Benchmarks for the {Doppler} Reactivity Defect},\n  institution = {Los Alamos National Laboratory},\n  number = {LA-UR-06-2968},\n  year = {2006},\n  month = apr,\n  note = {Specification; not retrieved in this work}\n}\n@article{Mosteller1991NSE,\n  author = {Mosteller, R. D. and Eisenhart, L. D. and Little, R. C. and Eich, W. J. and Chao, J.},\n  title = {Benchmark Calculations for the {Doppler} Coefficient of Reactivity},\n  journal = {Nuclear Science and Engineering},\n  volume = {107},\n  pages = {265--271},\n  year = {1991},\n  doi = {10.13182/NSE91-A23789}\n}\n@misc{MITCRPGDoppler,\n  author = {{MIT Computational Reactor Physics Group}},\n  title = {benchmarks: doppler-defect/make\\_inputs.py ({OpenMC} model of the {Mosteller} {Doppler}-defect benchmark)},\n  howpublished = {GitHub repository mit-crpg/benchmarks},\n  url = {https://github.com/mit-crpg/benchmarks/blob/master/doppler-defect/make_inputs.py}\n}\n@techreport{Ivanov2013UAM,\n  author = {Ivanov, K. and Avramova, M. and Kamerow, S. and Kodeli, I. and Sartori, E. and Ivanov, E. and Cabellos, O.},\n  title = {Benchmarks for Uncertainty Analysis in Modelling ({UAM}) for the Design, Operation and Safety Analysis of {LWRs}, Volume {I}: Specification and Support Data for Neutronics Cases (Phase {I})},\n  institution = {OECD Nuclear Energy Agency},\n  number = {NEA/NSC/DOC(2013)7},\n  year = {2013},\n  url = {https://www.oecd-nea.org/upload/docs/application/pdf/2020-01/nsc-doc2013-7.pdf}\n}\n@techreport{NEA2023UAMResults,\n  author = {{OECD Nuclear Energy Agency}},\n  title = {Benchmark for Uncertainty Analysis in Modelling ({UAM}) for Design, Operation and Safety Analysis of Light Water Reactors, Volume {I}: Neutronics Phase (Phase {I})},\n  institution = {OECD/NEA},\n  number = {NEA/NSC/R(2021)5},\n  year = {2023},\n  url = {https://www.oecd-nea.org/upload/docs/application/pdf/2023-05/nea_nsc_r_2021_5.pdf}\n}\n@article{Nguyen2021TOP,\n  author = {Nguyen, Xuan Ha and Jang, Seongdong and Kim, Yonghee},\n  title = {Truly-optimized {PWR} lattice for innovative soluble-boron-free small modular reactor},\n  journal = {Scientific Reports},\n  volume = {11},\n  pages = {12891},\n  year = {2021},\n  doi = {10.1038/s41598-021-92350-5}\n}\n@techreport{Kazimi2006MIT,\n  author = {Kazimi, M. S. and Hejzlar, P. and others},\n  title = {High Performance Fuel Design for Next Generation {PWRs}: Final Report},\n  institution = {Massachusetts Institute of Technology},\n  number = {MIT-NFC-PR-082},\n  year = {2006},\n  note = {OSTI ID 876439},\n  url = {https://digital.library.unt.edu/ark:/67531/metadc880077/m2/1/high_res_d/876439.pdf}\n}\n@unpublished{Alam2018Marine,\n  author = {Alam, Syed Bahauddin and Goodwin, Cameron S. and Parks, Geoffrey T.},\n  title = {Parametric neutronics analyses of lattice geometry and coolant candidates for a soluble-boron-free civil marine {SMR} core using micro-heterogeneous duplex fuel},\n  note = {Preprint submitted to Annals of Nuclear Energy, Dec. 2018; University of Cambridge repository},\n  year = {2018},\n  url = {https://api.repository.cam.ac.uk/server/api/core/bitstreams/2a90a869-fdbc-44a4-b999-00dba3691d92/content}\n}\n@techreport{DOE1993Hdbk,\n  author = {{U.S. Department of Energy}},\n  title = {{DOE} Fundamentals Handbook: Nuclear Physics and Reactor Theory, Volume 2 of 2},\n  institution = {U.S. DOE},\n  number = {DOE-HDBK-1019/2-93},\n  year = {1993},\n  month = jan,\n  note = {OSTI ID 10144945},\n  url = {https://www.osti.gov/servlets/purl/10144945}\n}\n@misc{CFR10Part50AppA,\n  author = {{U.S. Nuclear Regulatory Commission}},\n  title = {10 {CFR} Part 50, Appendix {A}: General Design Criteria for Nuclear Power Plants, Criterion 11 (Reactor inherent protection)},\n  howpublished = {Code of Federal Regulations, 2025 edition (govinfo.gov)},\n  year = {2025},\n  url = {https://www.govinfo.gov/content/pkg/CFR-2025-title10-vol1/xml/CFR-2025-title10-vol1-part50-appA.xml}\n}\n@article{Wagner2002IAPWS95,\n  author = {Wagner, W. and Pru{\\ss}, A.},\n  title = {The {IAPWS} Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use},\n  journal = {Journal of Physical and Chemical Reference Data},\n  volume = {31},\n  number = {2},\n  pages = {387--535},\n  year = {2002},\n  doi = {10.1063/1.1461829}\n}\n@misc{NISTWebBookFluid,\n  author = {Lemmon, E. W. and McLinden, M. O. and Friend, D. G.},\n  title = {Thermophysical Properties of Fluid Systems},\n  howpublished = {in NIST Chemistry WebBook, NIST Standard Reference Database Number 69, eds. P. J. Linstrom and W. G. Mallard, National Institute of Standards and Technology, Gaithersburg MD},\n  note = {Water isobars at 0.101325 and 15.5132 MPa, accessed 2026-12-02},\n  url = {https://webbook.nist.gov/chemistry/fluid/}\n}\n@inproceedings{Lawing2022VERABWR,\n  author = {Lawing, Chase and Palmtag, Scott and Asgari, Mehdi},\n  title = {{VERA} {BWR} Progression Problems},\n  booktitle = {Proc. PHYSOR 2022},\n  year = {2022},\n  doi = {10.13182/PHYSOR22-37713},\n  note = {OSTI ID 1890346},\n  url = {https://www.osti.gov/servlets/purl/1890346}\n}\n@misc{RoubenCANDU,\n  author = {Rouben, B.},\n  title = {{CANDU} Fuel-Management Course},\n  howpublished = {Atomic Energy of Canada Ltd., CANTEACH library},\n  url = {https://canteach.candu.org/Content%20Library/20031101.pdf}\n}\n@book{Lamarsh2001,\n  author = {Lamarsh, John R. and Baratta, Anthony J.},\n  title = {Introduction to Nuclear Engineering},\n  edition = {3rd},\n  publisher = {Prentice Hall},\n  address = {Upper Saddle River, NJ},\n  year = {2001}\n}\n@book{Duderstadt1976,\n  author = {Duderstadt, James J. and Hamilton, Louis J.},\n  title = {Nuclear Reactor Analysis},\n  publisher = {Wiley},\n  address = {New York},\n  year = {1976}\n}\n@book{Stacey2007,\n  author = {Stacey, Weston M.},\n  title = {Nuclear Reactor Physics},\n  edition = {2nd},\n  publisher = {Wiley-VCH},\n  address = {Weinheim},\n  year = {2007}\n}\n@misc{IAPWS2016R695,\n  author = {{International Association for the Properties of Water and Steam}},\n  title = {Revised Release on the {IAPWS} Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use},\n  howpublished = {IAPWS R6-95(2016)},\n  year = {2016},\n  url = {http://www.iapws.org/relguide/IAPWS-95.html}\n}\n",
+  "files_written": [
+    "/home/noah/Downloads/Computational-Physics/Project5/Claude/research/lwr_specs.json",
+    "/home/noah/Downloads/Computational-Physics/Project5/Claude/research/lwr_specs.md",
+    "/home/noah/Downloads/Computational-Physics/Project5/Claude/data/scripts/lwr_derived.py"
+  ],
+  "open_questions": [
+    "AP1000 DCD Rev. 19 Tier 2 Table 4.1-1 (ML11171A443) could not be read: nrc.gov returns HTTP 403 to automated clients and I did not try to get around it. Thermal power (3400 MWt), Tin/Tout (about 535/610 F), rod OD 0.374 in, pellet 0.3225 in, clad 0.0225 in, 168-in active length, and the DCD 'H2O/U molecular ratio, lattice (cold)' are therefore low confidence. Open the PDF in a browser to confirm. The rod/pellet/pitch numbers are strongly supported indirectly by VERA (WBN1) and ORNL W17x17 STD, which use the same 0.374-in rod.",
+    "PWR coolant outlet temperature: neither VERA nor BEAVRS states it. The value here (vessel mixed-mean about 324.5 C / 616 F; core exit about 327.4 C with 9% bypass) is my own energy balance from VERA Table 18 and NIST enthalpies (medium confidence). The AP1000 DCD value (about 610 F) is unverified.",
+    "Mosteller's actual specification LA-UR-06-2968 was not retrieved: mcnp.lanl.gov refused connections. The Doppler-defect geometry and number densities come from the mit-crpg OpenMC transcription (medium confidence); the k-inf tables come from the primary LA-UR-07-0922 paper (OSTI 986512).",
+    "VERA Rev. 4 (the latest, 2014) is reachable only at corephysics.com; the official casl.gov link listed on vera.ornl.gov is dead (404). Rev. 2 (2013) is on OSTI (3015560). The Rev. 4 and Rev. 2 values for 1A differ by 78 pcm (1.187038 vs 1.187820), due to the 565 K H-in-H2O S(a,b) treatment. Cite Rev. 4 values with Rev. 4.",
+    "Which pin-cell benchmark to compare against: JEFF Report 15 UOX is the only one found that is cold (293 K), unborated, and has single-code continuous-energy MC reference values. Its data are JEF-2.2 vintage; a modern library would shift k-inf by a few hundred pcm at most, far below the accuracy of a simplified MC. The UAM TMI-1 (HZP) and KRITZ-2 (cold) unborated cells give only multi-code mean values (spread about 1000 pcm).",
+    "No source found that states 'optimum Vm/Vf about 3-4 for 3-4% enrichment' directly. Nguyen et al. (2021) give an optimum HTU of about 9 for 5 w/o at HFP (= Vm/Vf about 4.3, derived) vs actual about 4.1 (Vm/Vf about 2.0). For 3-4% enrichment or cold water the optimum will be at lower H/U; the student's own MC pitch scan can provide this number.",
+    "Textbook page/section locators (Lamarsh & Baratta 3rd ed.; Duderstadt & Hamilton 1976; Stacey 2007) could not be verified online; confirm against library copies before citing specific pages. The verified, quotable statements come from DOE-HDBK-1019/2-93, 10 CFR 50 App. A GDC 11, ONR-GDA-AR-11-005 and Nguyen et al. (2021).",
+    "Sites that blocked automated access (not circumvented): nrc.gov (403), ecfr.gov (redirect to unblock page; used govinfo.gov instead), pnnl.gov (request rejected), sciencedirect.com and epj-conferences.org (403), mcnp.lanl.gov (connection refused). The IAEA ARIS AP1000 PDF URL returned 404.",
+    "ORNL/TM-2021/2330 numbers its tables inconsistently: the body captions say Table 2 (W 17x17 STD) and Table 5 (ATRIUM 10), but the List of Tables calls them Tables 1 and 3. Both labels are given in the locators.",
+    "The mit-crpg OpenMC transcription of the Doppler-defect benchmark has boron densities equivalent to about 1390 ppm, not the 1400 ppm in Mosteller's specification (derived check; possibly a different convention). Use Mosteller's stated 1400 ppm if building the model from scratch."
+  ]
+}

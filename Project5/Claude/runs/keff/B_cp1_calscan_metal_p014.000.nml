@@ -1,0 +1,24 @@
+&run
+ mode = 'keff'
+ geom = 'sphere'
+ moderator = 'graphite'
+ fuel = 'Umetal'
+ rfuel = 3.305
+ rho_fuel = 18.0
+ rho_mod = 1.62
+ enrich = 0.00711
+ tfuel = '293.6'
+ pitch = 14.0
+ tallies = .false.
+ npercycle = 20000
+ ninactive = 30
+ nactive = 120
+ c_impurity_mb = 1.518
+ thermal = 'maxwell'
+ t_thermal = 293.6
+ eloss_fix = .true.
+ seed = 1202110
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'B_cp1_calscan_metal_p014.000'
+/

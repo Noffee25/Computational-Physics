@@ -1,0 +1,248 @@
+{
+ "files": {
+  "xs_H1_293.6K.dat": {
+   "N": 380,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.5576113715406195e-08
+  },
+  "xs_O16_293.6K.dat": {
+   "N": 1867,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.972872645690432e-08
+  },
+  "xs_U235_1200K.dat": {
+   "N": 25994,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.9986053906830676e-08
+  },
+  "xs_U235_293.6K.dat": {
+   "N": 53963,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.997103180873116e-08
+  },
+  "xs_U235_600K.dat": {
+   "N": 37407,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.99169133136601e-08
+  },
+  "xs_U235_900K.dat": {
+   "N": 30263,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.995009473411329e-08
+  },
+  "xs_U238_1200K.dat": {
+   "N": 94272,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.9676907022338405e-08
+  },
+  "xs_U238_293.6K.dat": {
+   "N": 179649,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.978701294427452e-08
+  },
+  "xs_U238_600K.dat": {
+   "N": 131268,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.9749777907012386e-08
+  },
+  "xs_U238_900K.dat": {
+   "N": 108803,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.987694129278846e-08
+  },
+  "xs_Zr_293.6K.dat": {
+   "N": 54237,
+   "Emin": 9.999999999999999e-06,
+   "Emax": 20000000.0,
+   "ascending": true,
+   "finite": true,
+   "nonneg": true,
+   "sum_rule_max_rel": 4.95657769558449e-08
+  }
+ },
+ "thermal": {
+  "H1_293.6K": {
+   "elastic": 30.092045324552366,
+   "capture": 0.3327637987982373,
+   "fission": 0.0
+  },
+  "O16_293.6K": {
+   "elastic": 3.9135312,
+   "capture": 0.00016991166000000004,
+   "fission": 0.0
+  },
+  "U235_1200K": {
+   "elastic": 14.19923,
+   "capture": 99.28212300000001,
+   "fission": 586.03552
+  },
+  "U235_293.6K": {
+   "elastic": 14.108808,
+   "capture": 99.36574000000002,
+   "fission": 586.60268
+  },
+  "U235_600K": {
+   "elastic": 14.139377,
+   "capture": 99.33797200000001,
+   "fission": 586.40978
+  },
+  "U235_900K": {
+   "elastic": 14.169304,
+   "capture": 99.31027600000002,
+   "fission": 586.2221
+  },
+  "U238_1200K": {
+   "elastic": 9.299947364285,
+   "capture": 2.6833125089669907,
+   "fission": 1.851389669993884e-05
+  },
+  "U238_293.6K": {
+   "elastic": 9.23972089062154,
+   "capture": 2.683158811953075,
+   "fission": 1.8513114618400756e-05
+  },
+  "U238_600K": {
+   "elastic": 9.260079960749186,
+   "capture": 2.68321076222578,
+   "fission": 1.851337873525378e-05
+  },
+  "U238_900K": {
+   "elastic": 9.280013699066044,
+   "capture": 2.683261658694286,
+   "fission": 1.8513637583085812e-05
+  },
+  "Zr_293.6K": {
+   "elastic": 6.670479640618876,
+   "capture": 0.18863657148011426,
+   "fission": 0.0
+  }
+ },
+ "resonance_integrals": {
+  "U235_capture": 142.7514647693026,
+  "U235_fission": 278.3781571425265,
+  "U238_capture": 274.9529984165856
+ },
+ "u238_6p67eV": {
+  "1200K": {
+   "E_peak": 6.674658177,
+   "peak_b": 3996.5081,
+   "area_b_eV": 863.7746956756095
+  },
+  "293.6K": {
+   "E_peak": 6.67428,
+   "peak_b": 7195.4742,
+   "area_b_eV": 863.7841630897464
+  },
+  "600K": {
+   "E_peak": 6.67201094,
+   "peak_b": 5385.1687,
+   "area_b_eV": 863.7746154042628
+  },
+  "900K": {
+   "E_peak": 6.673523647,
+   "peak_b": 4532.5753,
+   "area_b_eV": 863.7858925080068
+  }
+ },
+ "u235_vs_course": {
+  "thermal 1 meV-0.5 eV": {
+   "n": 55,
+   "mean_log_ratio": 0.004353237062607173,
+   "rms_log_ratio": 0.010409698915039872
+  },
+  "resonance 0.5 eV-1 keV": {
+   "n": 20489,
+   "mean_log_ratio": 0.031210019112940104,
+   "rms_log_ratio": 0.18255443441300215
+  },
+  "1-100 keV": {
+   "n": 11129,
+   "mean_log_ratio": 0.061057030064629585,
+   "rms_log_ratio": 0.3327820761710473
+  },
+  "fast 0.1-20 MeV": {
+   "n": 178,
+   "mean_log_ratio": 0.005265603854652271,
+   "rms_log_ratio": 0.011822295034082485
+  }
+ },
+ "reference_0K": {
+  "U235": {
+   "fission": 586.7,
+   "capture": 99.38,
+   "src": "ENDF/B-VIII.0 (Brown 2018, Table XLIII)"
+  },
+  "U238": {
+   "capture": 2.684,
+   "src": "ENDF/B-VIII.0 (Brown 2018, Table XLIII)"
+  },
+  "H1": {
+   "capture": 0.3326,
+   "elastic_free": 20.491,
+   "src": "Sears 1992; Atlas 2018 (free atom)"
+  },
+  "O16": {
+   "capture": 0.00017,
+   "elastic_free": 3.761,
+   "src": "Atlas 2018; ENDF/B-VIII.1 0.17 mb"
+  },
+  "Zr": {
+   "capture": 0.185,
+   "src": "Sears 1992 (natural Zr)"
+  }
+ },
+ "reference_RI": {
+  "U238_capture": [
+   275.3,
+   "ENDF/B-VIII.1 275.3 b; Atlas 277 +/- 3 b (Pritychenko 2025)"
+  ],
+  "U235_fission": [
+   275.0,
+   "Atlas 275 +/- 5 b (approximate)"
+  ],
+  "U235_capture": [
+   140.0,
+   "Atlas about 140 b (approximate)"
+  ]
+ }
+}

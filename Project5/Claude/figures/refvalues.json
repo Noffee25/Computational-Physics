@@ -1,0 +1,7 @@
+{
+ "_note": "Measured Fermi ages of fission neutrons in graphite, scaled from rho = 1.60 to 1.62 g/cc by (1.60/1.62)^2 = 0.9755. Sources: research/moderator_constants.json (ANL-5800: Hill et al. 310.7 cm2, Hendrie 312.5 +/- 0.5 cm2 to indium at 1.60 g/cc; age to thermal 340-375 cm2 at 1.60 g/cc).",
+ "graphite_age_In": {"value": 304.0, "lo": 300.3, "hi": 309.3},
+ "graphite_age_th": {"value": 349.0, "lo": 331.7, "hi": 365.8},
+ "water_age_In": {"value": 27.3, "lo": 26.7, "hi": 27.9},
+ "water_L": {"value": 2.76, "lo": 2.67, "hi": 2.86}
+}

@@ -1,0 +1,24 @@
+&run
+ mode = 'keff'
+ geom = 'rod'
+ moderator = 'water'
+ fuel = 'UO2'
+ clad = 'Zr'
+ rho_fuel = 10.257
+ rho_mod = 0.998
+ enrich = 0.031
+ tfuel = '293.6'
+ tmod = '293.6'
+ pitch = 1.74
+ tallies = .false.
+ rfuel = 0.4096
+ rgap = 0.418
+ rclad = 0.475
+ npercycle = 20000
+ ninactive = 30
+ nactive = 120
+ seed = 2039921
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'B_lwr_cold_p01.740'
+/

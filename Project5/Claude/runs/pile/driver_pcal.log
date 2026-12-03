@@ -1,0 +1,10 @@
+9 jobs on 6 cores -> /home/noah/Downloads/Computational-Physics/Project5/Claude/runs/pile
+  P_cal_L41                                rc=0   425.5s
+  P_cal_L45                                rc=0   514.5s
+  P_cal_L47                                rc=0   439.2s
+  P_cal_L51                                rc=0   462.1s
+  P_cal_L53                                rc=0   482.4s
+  P_cal_L55                                rc=0   460.5s
+  P_cal_L57                                rc=0   432.2s
+  P_cal_L59                                rc=0   398.6s
+  P_cal_L61                                rc=0   429.4s

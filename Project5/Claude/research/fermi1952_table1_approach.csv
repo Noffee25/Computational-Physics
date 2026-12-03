@@ -1,0 +1,16 @@
+# Fermi, Am. J. Phys. 20, 536 (1952), main-text Table I (p. 537): measurements on the pile during construction
+# A = central indium-foil activity (counts/min) from natural neutrons; layer-41 A printed 350 is a misprint (R_eff^2/A=98 needs ~846)
+layer,A_cpm_printed,R_eff_cm,R_eff2_over_A_printed
+15,42,128,390
+19,78,158,320
+23,119,187,294
+25,148,200,270
+29,221,225,229
+33,345,248,178
+36,470,265,149
+41,350,288,98
+45,1360,308,70
+47,1940,317,52
+51,4400,332,25
+54,12400,344,9.5
+57,divergent,356,

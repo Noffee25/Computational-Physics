@@ -1,0 +1,15 @@
+&run
+ mode = 'course'
+ geom = 'sphere'
+ moderator = 'graphite'
+ pitch_list = 92.0
+ rfuel = 4.375
+ rho_mod = 1.62
+ eloss_fix = .true.
+ lambert = .false.
+ nhist = 200000
+ seed = 1162146
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'cp1_uo2_fix_p0092.000'
+/

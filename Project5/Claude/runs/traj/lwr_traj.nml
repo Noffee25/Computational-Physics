@@ -1,0 +1,7 @@
+&run
+ mode = 'course', geom = 'rod', moderator = 'water', water_xs = 'analytic'
+ rfuel = 0.4096, rgap = 0.418, rclad = 0.475, rho_mod = 0.71, pitch_list = 1.26
+ nhist = 400, ntraj = 400, seed = 2121942
+ u235file = '../../../u235fission.in'
+ outprefix = 'lwr_traj'
+/

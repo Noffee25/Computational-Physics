@@ -1,0 +1,15 @@
+&run
+ mode = 'course'
+ geom = 'sphere'
+ moderator = 'graphite'
+ pitch_list = 34.0
+ rfuel = 4.375
+ rho_mod = 1.62
+ eloss_fix = .false.
+ lambert = .true.
+ nhist = 200000
+ seed = 796950
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'cp1_uo2_lambert_p0034.000'
+/

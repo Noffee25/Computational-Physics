@@ -1,0 +1,21 @@
+&run
+ mode = 'keff'
+ geom = 'homog'
+ moderator = 'graphite'
+ fuel = 'Umetal'
+ rfuel = 3.305
+ rho_fuel = 18.0
+ rho_mod = 1.62
+ enrich = 0.00711
+ tfuel = '293.6'
+ pitch = 24.0
+ tallies = .false.
+ npercycle = 20000
+ ninactive = 30
+ nactive = 120
+ homog_cell = 'sphere'
+ seed = 364278
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'B_metal_homog_p024.000'
+/

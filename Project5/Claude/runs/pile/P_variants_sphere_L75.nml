@@ -1,0 +1,33 @@
+&run
+ mode = 'keff'
+ geom = 'sphere'
+ moderator = 'graphite'
+ fuel = 'UO2'
+ rfuel = 4.375
+ rho_fuel = 6.1
+ rho_mod = 1.62
+ enrich = 0.00711
+ tfuel = '293.6'
+ pitch = 20.955
+ tallies = .false.
+ pile = .true.
+ pile_shape = 'cp1'
+ pile_zbot = -15.71625
+ pile_layers = 75
+ pile_skin = 10.0
+ pile_rmetal = 165.0
+ pile_mz = 293.28375
+ rmetal_lump = 3.305
+ rho_metal = 18.0
+ eloss_fix = .true.
+ prof_n = 0
+ prof_z = 413.86125, 450.53249999999997, 518.63625, 565.785
+ prof_r = 368.808, 356.616, 283.464, 207.264
+ npercycle = 20000
+ ninactive = 60
+ nactive = 150
+ seed = 105969
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'P_variants_sphere_L75'
+/

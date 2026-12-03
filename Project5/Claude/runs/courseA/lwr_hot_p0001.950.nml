@@ -1,0 +1,15 @@
+&run
+ mode = 'course'
+ geom = 'rod'
+ moderator = 'water'
+ pitch_list = 1.95
+ rfuel = 0.475
+ rho_mod = 0.7
+ eloss_fix = .false.
+ lambert = .false.
+ nhist = 200000
+ seed = 751461
+ u235file = '/home/noah/Downloads/Computational-Physics/Project5/u235fission.in'
+ datadir = '/home/noah/Downloads/Computational-Physics/Project5/Claude/data/xs'
+ outprefix = 'lwr_hot_p0001.950'
+/

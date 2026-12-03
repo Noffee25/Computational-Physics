@@ -1,0 +1,4 @@
+3 jobs on 3 cores -> /home/noah/Downloads/Computational-Physics/Project5/Claude/runs/pile
+  P_variants_plan_L75                      rc=0   400.0s
+  P_variants_planbest_L75                  rc=0   518.0s
+  P_variants_allUO2cal_L57                 rc=0   464.9s

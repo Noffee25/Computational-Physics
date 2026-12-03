@@ -1,0 +1,26 @@
+{
+ "CP-1, UO$_2$ lumps": {
+  "slab": 65.0,
+  "modelA": 32.40203520352043,
+  "modelB": 20.568,
+  "modelB_refined": 19.688
+ },
+ "CP-1, metal lumps": {
+  "slab": null,
+  "modelA": 27.549141553072854,
+  "modelB": 19.562,
+  "modelB_refined": 18.79
+ },
+ "PWR, hot": {
+  "slab": null,
+  "modelA": 5.498305324907182,
+  "modelB": 1.64464,
+  "modelB_refined": 1.6462500000000002
+ },
+ "PWR, cold": {
+  "slab": null,
+  "modelA": 4.494291508151773,
+  "modelB": 1.42992,
+  "modelB_refined": null
+ }
+}

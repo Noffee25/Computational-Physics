@@ -1,0 +1,7 @@
+6 jobs on 6 cores -> /home/noah/Downloads/Computational-Physics/Project5/Claude/runs/keff
+  B_cp1_cal_uo2_imp1.30                    rc=0   244.0s
+  B_cp1_cal_metal_imp1.30                  rc=0   247.0s
+  B_cp1_cal_uo2_imp1.70                    rc=0   255.4s
+  B_cp1_cal_metal_imp1.70                  rc=0   236.9s
+  B_cp1_cal_uo2_imp2.10                    rc=0   236.9s
+  B_cp1_cal_metal_imp2.10                  rc=0   249.4s

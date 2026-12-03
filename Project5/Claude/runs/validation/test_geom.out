@@ -1,0 +1,19 @@
+--- sphere P=20.955 R=4.375
+   track fractions :  0.038272  0.000000  0.000000  0.961728
+   volume fractions:  0.038121  0.000000  0.000000  0.961879
+   mean chord:   5.80081   4R/3 =   5.83333  chords:   10579
+   max |unwrapped - straight line| =  1.52E-07 cm
+--- sphere P=9.0 R=4.375 (tight)
+   track fractions :  0.481227  0.000000  0.000000  0.518773
+   volume fractions:  0.481166  0.000000  0.000000  0.518834
+   mean chord:   5.82359   4R/3 =   5.83333  chords:  132304
+   max |unwrapped - straight line| =  8.21E-07 cm
+--- rod P=1.26 pellet/gap/clad
+   track fractions :  0.333000  0.013779  0.100700  0.552521
+   volume fractions:  0.331993  0.013757  0.100724  0.553526
+   max |unwrapped - straight line| =  1.32E-05 cm
+--- rod P=0.96 (tight)
+   track fractions :  0.571782  0.023701  0.173537  0.230980
+   volume fractions:  0.571909  0.023698  0.173514  0.230879
+   max |unwrapped - straight line| =  2.27E-05 cm
+ALL GEOMETRY TESTS PASSED

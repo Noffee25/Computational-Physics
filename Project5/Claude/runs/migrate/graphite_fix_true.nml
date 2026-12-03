@@ -1,0 +1,6 @@
+&run
+ mode = 'migrate', geom = 'homog', moderator = 'graphite', fuel = 'none'
+ rho_mod = 1.62, nhist = 200000, seed = 4242
+ eloss_fix = .true.
+ outprefix = 'graphite_fix_true'
+/

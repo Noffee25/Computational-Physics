@@ -1,0 +1,29 @@
+ pile (cp1): oxide, metal lumps =   17796    2055   z_top =   644.37
+ region 1  U235      9.795414E-05
+ region 1  U238      1.350621E-02
+ region 1  O16       2.720834E-02
+ region 2  U235      3.279020E-04
+ region 2  U238      4.521212E-02
+ region 4  C         8.129890E-02
+ cycle   10  k =  1.02270  bank =    20508
+ cycle   20  k =  1.01471  bank =    20356
+ cycle   30  k =  1.03063  bank =    20633
+ cycle   40  k =  1.02586  bank =    20523
+ cycle   50  k =  1.02523  bank =    20526
+ cycle   60  k =  1.01910  bank =    20312
+ cycle   70  k =  1.00980  bank =    20242
+ cycle   80  k =  1.01434  bank =    20338
+ cycle   90  k =  1.01484  bank =    20252
+ cycle  100  k =  1.03713  bank =    20795
+ cycle  110  k =  1.03101  bank =    20601
+ cycle  120  k =  1.00731  bank =    20113
+ cycle  130  k =  1.01573  bank =    20292
+ cycle  140  k =  1.02936  bank =    20551
+ cycle  150  k =  1.02676  bank =    20630
+ cycle  160  k =  1.02315  bank =    20479
+ cycle  170  k =  1.01707  bank =    20335
+ cycle  180  k =  1.01097  bank =    20239
+ cycle  190  k =  1.01929  bank =    20383
+ cycle  200  k =  1.02964  bank =    20589
+ cycle  210  k =  1.01361  bank =    20281
+ k-inf =  1.02210 +- 0.00072

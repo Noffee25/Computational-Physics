@@ -1,0 +1,7 @@
+&run
+ mode = 'course', geom = 'sphere', moderator = 'graphite'
+ rfuel = 4.375, rho_mod = 1.62, pitch_list = 20.955
+ nhist = 400, ntraj = 400, seed = 2121942
+ u235file = '../../../u235fission.in'
+ outprefix = 'cp1_traj'
+/
